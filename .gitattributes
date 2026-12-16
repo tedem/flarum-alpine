@@ -9,6 +9,7 @@
 *.woff2 binary
 
 /js/dist/** linguist-generated -diff
+/.github export-ignore
 /js/src export-ignore
 /js/*.json export-ignore
 /js/*.ts export-ignore

@@ -38,7 +38,7 @@ export default {
           'src/License/revoked.php',
           'src/License/Edition.php',
         ],
-        docs: ['**/*.md'],
+        docs: ['**/*.md', '.github/assets/**'],
         ci: ['.github/workflows/**'],
         server: [],
       },

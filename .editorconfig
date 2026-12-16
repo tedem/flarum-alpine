@@ -1,0 +1,22 @@
+# Follows Flarum's own `.editorconfig`.
+# 2 → frontend (TypeScript, LESS), translations and npm config
+# 4 → PHP, Blade views and Composer
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_size = 2
+indent_style = space
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{diff,md}]
+trim_trailing_whitespace = false
+
+[*.{php,json}]
+indent_size = 4
+
+[{package.json,package-lock.json,js/package.json,js/package-lock.json,js/tsconfig.json}]
+indent_size = 2

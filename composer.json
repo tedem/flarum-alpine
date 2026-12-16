@@ -1,4 +1,5 @@
 {
+    "$schema": "https://getcomposer.org/schema.json",
     "name": "tedem/flarum-alpine",
     "description": "A modern, all-in-one theme for Flarum 2: light and dark mode, a phone-friendly layout and built-in community features. Free, with a Pro edition.",
     "keywords": [
@@ -48,5 +49,36 @@
                 "flarum/tags"
             ]
         }
-    }
+    },
+    "require-dev": {
+        "laravel/pint": "^1.33",
+        "rector/rector": "^2.9"
+    },
+    "scripts": {
+        "lint": [
+            "pint"
+        ],
+        "lint:check": [
+            "pint --test"
+        ],
+        "rector": [
+            "rector process"
+        ],
+        "rector:check": [
+            "rector process --dry-run"
+        ],
+        "types:check": [
+            "npm run typecheck"
+        ],
+        "check": [
+            "@rector:check",
+            "@lint:check",
+            "@types:check"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
 }

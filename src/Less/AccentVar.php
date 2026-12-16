@@ -1,16 +1,27 @@
 <?php
 
+/*
+ * This file is part of tedem/flarum-alpine.
+ *
+ * Copyright (c) Medet Erdal.
+ *
+ * For the full copyright and license information, please view the
+ * LICENSE.md file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
 namespace Tedem\Alpine\Less;
 
 use Tedem\Alpine\License\Edition;
 
 /** LESS @alpine-accent: the chosen accent on Pro, indigo otherwise. */
-class AccentVar
+final readonly class AccentVar
 {
-    public const ACCENTS = ['indigo', 'blue', 'sky', 'teal', 'emerald', 'violet', 'rose', 'orange'];
+    public const array ACCENTS = ['indigo', 'blue', 'sky', 'teal', 'emerald', 'violet', 'rose', 'orange'];
 
     /** The 600 shade of each accent, for pages drawn without the stylesheet. */
-    public const HEX = [
+    public const array HEX = [
         'indigo' => '#4f46e5', 'blue' => '#2563eb', 'sky' => '#0284c7', 'teal' => '#0d9488',
         'emerald' => '#059669', 'violet' => '#7c3aed', 'rose' => '#e11d48', 'orange' => '#ea580c',
     ];

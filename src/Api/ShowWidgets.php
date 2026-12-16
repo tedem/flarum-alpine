@@ -1,5 +1,16 @@
 <?php
 
+/*
+ * This file is part of tedem/flarum-alpine.
+ *
+ * Copyright (c) Medet Erdal.
+ *
+ * For the full copyright and license information, please view the
+ * LICENSE.md file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
 namespace Tedem\Alpine\Api;
 
 use Carbon\Carbon;
@@ -20,7 +31,7 @@ use Tedem\Alpine\License\Edition;
  * Sidebar widgets (Pro): members online, top posters, newest members.
  * Cached for a minute; only public profile data is returned.
  */
-class ShowWidgets implements RequestHandlerInterface
+final readonly class ShowWidgets implements RequestHandlerInterface
 {
     public function __construct(
         private Edition $edition,
@@ -36,7 +47,7 @@ class ShowWidgets implements RequestHandlerInterface
             return new JsonResponse(['online' => [], 'top' => [], 'newest' => [], 'trending' => [], 'onlineCount' => 0]);
         }
 
-        return new JsonResponse($this->cache->remember('tedem-alpine.widgets', 60, fn () => $this->build()));
+        return new JsonResponse($this->cache->remember('tedem-alpine.widgets', 60, fn (): array => $this->build()));
     }
 
     private function build(): array
@@ -46,16 +57,16 @@ class ShowWidgets implements RequestHandlerInterface
             ->orderByDesc('last_seen_at')
             ->limit(500)
             ->get()
-            ->filter(fn (User $user) => (bool) $user->getPreference('discloseOnline'));
+            ->filter(fn (User $user): bool => (bool) $user->getPreference('discloseOnline'));
 
         return [
             'onlineCount' => $online->count(),
-            'online' => $online->take(12)->map(fn (User $u) => $this->user($u))->values(),
+            'online' => $online->take(12)->map(fn (User $u): array => $this->user($u))->values(),
             'top' => User::query()->where('comment_count', '>', 0)->orderByDesc('comment_count')->limit(5)->get()
-                ->map(fn (User $u) => $this->user($u) + ['count' => (int) $u->comment_count])->values(),
+                ->map(fn (User $u): array => $this->user($u) + ['count' => (int) $u->comment_count])->values(),
             'newest' => User::query()->whereNotNull('is_email_confirmed')->where('is_email_confirmed', true)
                 ->orderByDesc('joined_at')->limit(5)->get()
-                ->map(fn (User $u) => $this->user($u) + ['joinedAt' => $u->joined_at?->toIso8601String()])->values(),
+                ->map(fn (User $u): array => $this->user($u) + ['joinedAt' => $u->joined_at?->toIso8601String()])->values(),
             'trending' => $this->trending(),
         ];
     }
@@ -87,7 +98,7 @@ class ShowWidgets implements RequestHandlerInterface
             ->get()
             ->sortByDesc(fn (Discussion $d) => $counts[$d->id])
             ->take(5)
-            ->map(fn (Discussion $d) => [
+            ->map(fn (Discussion $d): array => [
                 'id' => $d->id,
                 'slug' => $this->slugs->forResource(Discussion::class)->toSlug($d),
                 'title' => $d->title,

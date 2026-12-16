@@ -1,5 +1,16 @@
 <?php
 
+/*
+ * This file is part of tedem/flarum-alpine.
+ *
+ * Copyright (c) Medet Erdal.
+ *
+ * For the full copyright and license information, please view the
+ * LICENSE.md file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
 namespace Tedem\Alpine;
 
 use Flarum\Settings\Event\Saved;
@@ -10,9 +21,9 @@ use Illuminate\Contracts\Container\Container;
  * The admin panel shares the theme's colors, so its stylesheet is flushed
  * too; it is rebuilt on the next admin page load.
  */
-class RecompileAdminCss
+final readonly class RecompileAdminCss
 {
-    private const KEYS = ['tedem-alpine.accent', 'tedem-alpine.radius', 'tedem-alpine.license_key'];
+    private const array KEYS = ['tedem-alpine.accent', 'tedem-alpine.radius', 'tedem-alpine.license_key'];
 
     public function __construct(private Container $container)
     {

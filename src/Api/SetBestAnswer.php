@@ -1,5 +1,16 @@
 <?php
 
+/*
+ * This file is part of tedem/flarum-alpine.
+ *
+ * Copyright (c) Medet Erdal.
+ *
+ * For the full copyright and license information, please view the
+ * LICENSE.md file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
 namespace Tedem\Alpine\Api;
 
 use Carbon\Carbon;
@@ -16,7 +27,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 use Tedem\Alpine\BestAnswer;
 
 /** Marks a reply as the best answer of its discussion, or clears it (Pro). */
-class SetBestAnswer implements RequestHandlerInterface
+final readonly class SetBestAnswer implements RequestHandlerInterface
 {
     public function __construct(
         private BestAnswer $bestAnswer,

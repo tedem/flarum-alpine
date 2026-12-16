@@ -1,5 +1,16 @@
 <?php
 
+/*
+ * This file is part of tedem/flarum-alpine.
+ *
+ * Copyright (c) Medet Erdal.
+ *
+ * For the full copyright and license information, please view the
+ * LICENSE.md file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
 namespace Tedem\Alpine\Seo;
 
 use Flarum\Frontend\Document;
@@ -12,7 +23,7 @@ use Psr\Http\Message\ServerRequestInterface as Request;
  * description and image, and search engines see discussions as forum posts.
  * Runs after the page's own content (low priority) to read its title.
  */
-class SeoMeta
+final readonly class SeoMeta
 {
     public function __construct(private SettingsRepositoryInterface $settings)
     {

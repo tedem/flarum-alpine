@@ -1,5 +1,16 @@
 <?php
 
+/*
+ * This file is part of tedem/flarum-alpine.
+ *
+ * Copyright (c) Medet Erdal.
+ *
+ * For the full copyright and license information, please view the
+ * LICENSE.md file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
 namespace Tedem\Alpine\Api;
 
 use Flarum\Discussion\Discussion;
@@ -18,7 +29,7 @@ use Psr\Http\Server\RequestHandlerInterface;
  * counted. The server also counts an IP address once an hour per
  * discussion, so a script calling the endpoint in a loop adds nothing.
  */
-class RecordView implements RequestHandlerInterface
+final readonly class RecordView implements RequestHandlerInterface
 {
     public function __construct(private DiscussionRepository $discussions, private Cache $cache)
     {

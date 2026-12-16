@@ -4,7 +4,6 @@ A modern, all-in-one theme for Flarum 2: every page redesigned, light and dark m
 
 ## Details
 
-- **Version:** 1.0.0
 - **Flarum Version:** 2.0 or newer
 - **PHP Version:** 8.3 or newer, with the `sodium` extension
 - **Languages:** English and Turkish.

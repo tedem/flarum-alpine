@@ -1,27 +1,33 @@
 <?php
 
 /*
- * Alpine for Flarum, sibling of the mybb-alpine MyBB theme.
+ * This file is part of tedem/flarum-alpine.
+ *
+ * Copyright (c) Medet Erdal.
+ *
+ * For the full copyright and license information, please view the
+ * LICENSE.md file that was distributed with this source code.
  */
+
+declare(strict_types=1);
 
 namespace Tedem\Alpine;
 
-use Flarum\Api\Resource\ForumResource;
-use Flarum\Api\Endpoint\Index as DiscussionIndex;
-use Flarum\Api\Endpoint\Show as DiscussionShow;
+use Flarum\Api\Endpoint\Index;
+use Flarum\Api\Endpoint\Show;
 use Flarum\Api\Resource\DiscussionResource;
+use Flarum\Api\Resource\ForumResource;
 use Flarum\Api\Resource\PostResource;
-use Flarum\Api\Endpoint;
-use Flarum\Post\Post;
-use Flarum\Settings\SettingsRepositoryInterface;
 use Flarum\Extend;
+use Flarum\Post\Post;
 use Flarum\Settings\Event\Saved;
+use Flarum\Settings\SettingsRepositoryInterface;
 
 return [
     // Spoilers and callouts: [spoiler], [spoiler=Title], [note], [tip],
     // [warning]. Their labels come from the stylesheet, so stored posts
     // read right in every language.
-    (new Extend\Conditional())->whenExtensionDisabled('fof-spoilers', fn () => [
+    (new Extend\Conditional())->whenExtensionDisabled('fof-spoilers', fn (): array => [
         (new Extend\Formatter())->configure(Formatter\Blocks::class),
     ]),
 
@@ -59,7 +65,7 @@ return [
 
     // Sitemap and robots.txt, unless FoF Sitemap already provides them.
     (new Extend\Conditional())
-        ->whenExtensionDisabled('fof-sitemap', fn () => [
+        ->whenExtensionDisabled('fof-sitemap', fn (): array => [
             (new Extend\Routes('forum'))
                 ->get('/sitemap.xml', 'alpine.sitemap', Seo\Sitemap::class)
                 ->get('/robots.txt', 'alpine.robots', Seo\Robots::class),
@@ -70,13 +76,13 @@ return [
 
     (new Extend\ApiResource(PostResource::class))
         ->fields(Api\PostFields::class)
-        ->endpoint([Endpoint\Index::class, Endpoint\Show::class], fn ($endpoint) => $endpoint->eagerLoad('alpineReactions')),
+        ->endpoint([Index::class, Show::class], fn ($endpoint) => $endpoint->eagerLoad('alpineReactions')),
 
     // The discussion list shows an excerpt of the first post, so the server
     // includes it in the list it preloads with the page.
     (new Extend\ApiResource(DiscussionResource::class))
         ->fields(Api\DiscussionFields::class)
-        ->endpoint(DiscussionIndex::class, function (DiscussionIndex $endpoint) {
+        ->endpoint(Index::class, function (Index $endpoint): Index {
             $excerpt = resolve(SettingsRepositoryInterface::class)->get('tedem-alpine.list_excerpt', true);
 
             $endpoint->eagerLoadWhenIncluded([
@@ -88,7 +94,7 @@ return [
         })
         // Posts included with a discussion carry their reactions: load them
         // in one query instead of one per post.
-        ->endpoint(DiscussionShow::class, fn (DiscussionShow $endpoint) => $endpoint->eagerLoadWhenIncluded([
+        ->endpoint(Show::class, fn (Show $endpoint): Show => $endpoint->eagerLoadWhenIncluded([
             'firstPost' => ['firstPost.alpineReactions'],
             'lastPost' => ['lastPost.alpineReactions'],
         ])),
@@ -136,7 +142,7 @@ return [
         // here because Pro unlocks the accent and corner settings.
         ->registerLessConfigVar('alpine-accent', 'tedem-alpine.accent', Less\AccentVar::class)
         ->registerLessConfigVar('alpine-radius', 'tedem-alpine.radius', Less\RadiusVar::class)
-        ->registerLessConfigVar('alpine-license', 'tedem-alpine.license_key', fn () => 'true'),
+        ->registerLessConfigVar('alpine-license', 'tedem-alpine.license_key', fn (): string => 'true'),
 
     (new Extend\Event())
         ->listen(Saved::class, RecompileAdminCss::class),

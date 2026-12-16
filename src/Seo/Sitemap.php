@@ -1,11 +1,23 @@
 <?php
 
+/*
+ * This file is part of tedem/flarum-alpine.
+ *
+ * Copyright (c) Medet Erdal.
+ *
+ * For the full copyright and license information, please view the
+ * LICENSE.md file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
 namespace Tedem\Alpine\Seo;
 
 use Flarum\Discussion\Discussion;
 use Flarum\Extension\ExtensionManager;
 use Flarum\Http\SlugManager;
 use Flarum\Http\UrlGenerator;
+use Flarum\Tags\Tag;
 use Flarum\User\Guest;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Laminas\Diactoros\Response\TextResponse;
@@ -18,9 +30,9 @@ use Tedem\Alpine\Legal\LegalPages;
  * /sitemap.xml: the home page, tags and every discussion a guest can read.
  * Registered only while FoF Sitemap is off. Cached for an hour.
  */
-class Sitemap implements RequestHandlerInterface
+final readonly class Sitemap implements RequestHandlerInterface
 {
-    private const LIMIT = 50000;
+    private const int LIMIT = 50000;
 
     public function __construct(
         private UrlGenerator $url,
@@ -33,7 +45,7 @@ class Sitemap implements RequestHandlerInterface
 
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
-        $xml = $this->cache->remember('tedem-alpine.sitemap', 3600, fn () => $this->build());
+        $xml = $this->cache->remember('tedem-alpine.sitemap', 3600, fn (): string => $this->build());
 
         return new TextResponse($xml, 200, ['Content-Type' => 'application/xml; charset=utf-8']);
     }
@@ -46,7 +58,7 @@ class Sitemap implements RequestHandlerInterface
         if ($this->extensions->isEnabled('flarum-tags')) {
             $entries[] = [$forum->route('tags'), null];
 
-            foreach (\Flarum\Tags\Tag::query()->whereVisibleTo(new Guest())->get() as $tag) {
+            foreach (Tag::query()->whereVisibleTo(new Guest())->get() as $tag) {
                 $entries[] = [$forum->route('tag', ['slug' => $tag->slug]), $tag->last_posted_at];
             }
         }

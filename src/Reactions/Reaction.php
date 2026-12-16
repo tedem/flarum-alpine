@@ -1,5 +1,16 @@
 <?php
 
+/*
+ * This file is part of tedem/flarum-alpine.
+ *
+ * Copyright (c) Medet Erdal.
+ *
+ * For the full copyright and license information, please view the
+ * LICENSE.md file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
 namespace Tedem\Alpine\Reactions;
 
 use Flarum\Database\AbstractModel;
@@ -12,26 +23,16 @@ use Flarum\User\User;
  * @property int $user_id
  * @property string $reaction
  */
-class Reaction extends AbstractModel
+final class Reaction extends AbstractModel
 {
     /** The reactions members can pick, in display order. */
-    public const TYPES = ['like' => '👍', 'love' => '❤️', 'haha' => '😂', 'wow' => '😮', 'sad' => '😢', 'party' => '🎉'];
-
-    protected $table = 'alpine_post_reactions';
+    public const array TYPES = ['like' => '👍', 'love' => '❤️', 'haha' => '😂', 'wow' => '😮', 'sad' => '😢', 'party' => '🎉'];
 
     public $timestamps = false;
 
+    protected $table = 'alpine_post_reactions';
+
     protected $casts = ['created_at' => 'datetime'];
-
-    public function post()
-    {
-        return $this->belongsTo(Post::class);
-    }
-
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
 
     /** Reaction counts in display order, empty types left out. */
     public static function summarize(iterable $reactions): array
@@ -45,5 +46,15 @@ class Reaction extends AbstractModel
         }
 
         return array_filter($counts);
+    }
+
+    public function post()
+    {
+        return $this->belongsTo(Post::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }

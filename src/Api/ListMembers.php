@@ -1,11 +1,22 @@
 <?php
 
+/*
+ * This file is part of tedem/flarum-alpine.
+ *
+ * Copyright (c) Medet Erdal.
+ *
+ * For the full copyright and license information, please view the
+ * LICENSE.md file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
 namespace Tedem\Alpine\Api;
 
 use Carbon\Carbon;
+use Flarum\Extension\ExtensionManager;
 use Flarum\Group\Group;
 use Flarum\Http\RequestUtil;
-use Flarum\Extension\ExtensionManager;
 use Flarum\Http\SlugManager;
 use Flarum\User\Exception\PermissionDeniedException;
 use Flarum\User\User;
@@ -21,13 +32,13 @@ use Tedem\Alpine\License\Edition;
  * public profile data is returned, and online state only for members who
  * share it.
  */
-class ListMembers implements RequestHandlerInterface
+final readonly class ListMembers implements RequestHandlerInterface
 {
-    private const PER_PAGE = 24;
+    private const int PER_PAGE = 24;
 
     // No "last seen" sort: it would reveal when members who hide their
     // online status were last around.
-    private const SORTS = ['posts', 'newest', 'oldest', 'discussions', 'name'];
+    private const array SORTS = ['posts', 'newest', 'oldest', 'discussions', 'name'];
 
     public function __construct(private Edition $edition, private SlugManager $slugs, private ExtensionManager $extensions)
     {
@@ -60,7 +71,7 @@ class ListMembers implements RequestHandlerInterface
 
         if ($q !== '') {
             $like = '%'.addcslashes($q, '%_\\').'%';
-            $query->where(function ($query) use ($like, $nicknames) {
+            $query->where(function ($query) use ($like, $nicknames): void {
                 $query->where('username', 'like', $like);
                 if ($nicknames) {
                     $query->orWhere('nickname', 'like', $like);
@@ -88,8 +99,8 @@ class ListMembers implements RequestHandlerInterface
             'total' => $total,
             'hasMore' => $users->count() > self::PER_PAGE,
             'groups' => $visibleGroups
-                ->map(fn (Group $g) => ['id' => $g->id, 'name' => $g->name_plural, 'color' => $g->color, 'icon' => $g->icon])->values(),
-            'members' => $users->take(self::PER_PAGE)->map(function (User $user) use ($online) {
+                ->map(fn (Group $g): array => ['id' => $g->id, 'name' => $g->name_plural, 'color' => $g->color, 'icon' => $g->icon])->values(),
+            'members' => $users->take(self::PER_PAGE)->map(function (User $user) use ($online): array {
                 $discloses = (bool) $user->getPreference('discloseOnline');
 
                 return [
@@ -102,7 +113,7 @@ class ListMembers implements RequestHandlerInterface
                     'discussions' => (int) $user->discussion_count,
                     'online' => $discloses && $user->last_seen_at && $user->last_seen_at->gt($online),
                     'groups' => $user->groups->where('is_hidden', false)
-                        ->map(fn (Group $g) => ['name' => $g->name_singular, 'color' => $g->color, 'icon' => $g->icon])->values(),
+                        ->map(fn (Group $g): array => ['name' => $g->name_singular, 'color' => $g->color, 'icon' => $g->icon])->values(),
                 ];
             })->values(),
         ]);

@@ -1,5 +1,16 @@
 <?php
 
+/*
+ * This file is part of tedem/flarum-alpine.
+ *
+ * Copyright (c) Medet Erdal.
+ *
+ * For the full copyright and license information, please view the
+ * LICENSE.md file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
 namespace Tedem\Alpine\Api;
 
 use Flarum\Api\Context;
@@ -18,11 +29,11 @@ use Tedem\Alpine\License\Edition;
  * public settings, edition and footer statistics, and the license state for
  * admins. Pro-only settings are sent only when the forum runs Pro.
  */
-class ForumFields
+final readonly class ForumFields
 {
-    public const PATTERNS = ['dots', 'grid', 'diagonal', 'waves', 'circuit', 'none'];
+    public const array PATTERNS = ['dots', 'grid', 'diagonal', 'waves', 'circuit', 'none'];
 
-    private const SOCIAL = ['facebook', 'x', 'instagram', 'discord', 'youtube', 'github', 'linkedin', 'tiktok'];
+    private const array SOCIAL = ['facebook', 'x', 'instagram', 'discord', 'youtube', 'github', 'linkedin', 'tiktok'];
 
     public function __construct(
         private SettingsRepositoryInterface $settings,
@@ -36,11 +47,11 @@ class ForumFields
     public function __invoke(): array
     {
         return [
-            Schema\Arr::make('alpine')->get(fn (object $model, Context $context) => $this->attributes($context->getActor()->can('viewForum'))),
+            Schema\Arr::make('alpine')->get(fn (object $model, Context $context): array => $this->attributes($context->getActor()->can('viewForum'))),
 
             Schema\Arr::make('alpineLicense')
-                ->visible(fn (object $model, Context $context) => $context->getActor()->isAdmin())
-                ->get(fn () => $this->edition->state()),
+                ->visible(fn (object $model, Context $context): bool => $context->getActor()->isAdmin())
+                ->get(fn (): array => $this->edition->state()),
         ];
     }
 
@@ -56,7 +67,7 @@ class ForumFields
                 'links' => $this->links('footer_links', false),
                 'social' => $this->social(),
                 'stats' => (bool) $this->setting('footer_stats', true),
-                'credit' => ! ($pro && $this->setting('hide_credit')),
+                'credit' => ! $pro || ! $this->setting('hide_credit'),
             ],
             // A private forum shows its guests no member names.
             'stats' => $canView ? $this->stats() : ['newest' => null] + $this->stats(),
@@ -68,7 +79,7 @@ class ForumFields
             // Statistics is free; the community cards are Pro.
             'widgets' => array_values(array_filter(
                 ['stats', 'tags'],
-                fn (string $widget) => (bool) $this->setting("widget_$widget", true)
+                fn (string $widget): bool => (bool) $this->setting("widget_$widget", true)
             )),
             'excerpt' => (bool) $this->setting('list_excerpt', true),
             'postDetails' => (bool) $this->setting('post_details', true),
@@ -83,7 +94,7 @@ class ForumFields
                     ['share', 'mobile_tabbar', 'code_tools', 'lightbox', 'recent_replies', 'related', 'drafts', 'shortcuts'],
                     $pro ? ['best_answer', 'reactions', 'views', 'members_page', 'levels', 'toc'] : []
                 ),
-                fn (string $feature) => (bool) $this->setting(match ($feature) {
+                fn (string $feature): bool => (bool) $this->setting(match ($feature) {
                     'share' => 'share_enabled',
                     'related' => 'related_discussions',
                     default => $feature,
@@ -101,7 +112,7 @@ class ForumFields
             ];
             $attributes['widgets'] = array_values(array_filter(
                 ['stats', 'tags', 'trending', 'online', 'top', 'newest'],
-                fn (string $widget) => (bool) $this->setting("widget_$widget", true)
+                fn (string $widget): bool => (bool) $this->setting("widget_$widget", true)
             ));
             $attributes['hoverCards'] = (bool) $this->setting('hover_cards', true);
             $attributes['listLayout'] = in_array($this->setting('list_layout'), ['list', 'cards'], true) ? $this->setting('list_layout') : 'list';
@@ -132,7 +143,7 @@ class ForumFields
         $links = [];
 
         foreach (preg_split('/\R/', (string) $this->setting($key)) as $line) {
-            $parts = array_map('trim', explode('|', $line, 3));
+            $parts = array_map(trim(...), explode('|', $line, 3));
 
             if (count($parts) < 2 || $parts[0] === '' || ($url = $this->url($parts[1])) === null) {
                 continue;
@@ -180,7 +191,7 @@ class ForumFields
 
     private function stats(): array
     {
-        return $this->cache->remember('tedem-alpine.stats', 600, function () {
+        return $this->cache->remember('tedem-alpine.stats', 600, function (): array {
             $newest = User::query()->where('is_email_confirmed', true)->orderByDesc('joined_at')->first();
 
             return [

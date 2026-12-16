@@ -1,5 +1,16 @@
 <?php
 
+/*
+ * This file is part of tedem/flarum-alpine.
+ *
+ * Copyright (c) Medet Erdal.
+ *
+ * For the full copyright and license information, please view the
+ * LICENSE.md file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
 namespace Tedem\Alpine\License;
 
 use JsonException;
@@ -15,18 +26,18 @@ use SodiumException;
  */
 final class License
 {
-    public const PREFIX = 'ALPINE-';
+    public const string PREFIX = 'ALPINE-';
 
-    public const PRODUCT = 'flarum';
+    public const string PRODUCT = 'flarum';
 
-    public const TIERS = ['pro'];
+    public const array TIERS = ['pro'];
 
     /** The seller's public key (base64), shared with Alpine for MyBB. */
-    public const PUBLIC_KEY = 'OD2Nce6dzN7dwBNXenxt0Uk+3qJ59QPUlRaY8G55ZTs=';
+    public const string PUBLIC_KEY = 'OD2Nce6dzN7dwBNXenxt0Uk+3qJ59QPUlRaY8G55ZTs=';
 
-    private const DEV_HOSTS = ['localhost', '127.0.0.1', '::1'];
+    private const array DEV_HOSTS = ['localhost', '127.0.0.1', '::1'];
 
-    private const DEV_SUFFIXES = ['.test', '.local', '.localhost', '.invalid', '.example'];
+    private const array DEV_SUFFIXES = ['.test', '.local', '.localhost', '.invalid', '.example'];
 
     /**
      * The payload of a key with a valid signature for this product, or null.

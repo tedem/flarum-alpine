@@ -1,5 +1,16 @@
 <?php
 
+/*
+ * This file is part of tedem/flarum-alpine.
+ *
+ * Copyright (c) Medet Erdal.
+ *
+ * For the full copyright and license information, please view the
+ * LICENSE.md file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
 namespace Tedem\Alpine\License;
 
 use Flarum\Foundation\Config;
@@ -9,16 +20,16 @@ use Flarum\Settings\SettingsRepositoryInterface;
  * Which edition this forum runs: "pro" with a valid key for this domain,
  * otherwise "free".
  */
-class Edition
+final class Edition
 {
     /** Release date of this version (UNIX time). A key unlocks versions released before its "updates" date. */
-    public const RELEASED = 1797379200; // 2026-12-16
+    public const int RELEASED = 1797379200; // 2026-12-16
 
     private ?array $state = null;
 
     public function __construct(
-        private SettingsRepositoryInterface $settings,
-        private Config $config,
+        private readonly SettingsRepositoryInterface $settings,
+        private readonly Config $config,
     ) {
     }
 

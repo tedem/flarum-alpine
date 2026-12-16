@@ -1,5 +1,16 @@
 <?php
 
+/*
+ * This file is part of tedem/flarum-alpine.
+ *
+ * Copyright (c) Medet Erdal.
+ *
+ * For the full copyright and license information, please view the
+ * LICENSE.md file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
 namespace Tedem\Alpine\Api;
 
 use Carbon\Carbon;
@@ -16,7 +27,7 @@ use Tedem\Alpine\License\Edition;
 use Tedem\Alpine\Reactions\Reaction;
 
 /** Sets, changes or removes the actor's reaction on a post (Pro). */
-class ToggleReaction implements RequestHandlerInterface
+final readonly class ToggleReaction implements RequestHandlerInterface
 {
     public function __construct(private Edition $edition, private PostRepository $posts)
     {

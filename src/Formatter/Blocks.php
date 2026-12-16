@@ -1,11 +1,22 @@
 <?php
 
+/*
+ * This file is part of tedem/flarum-alpine.
+ *
+ * Copyright (c) Medet Erdal.
+ *
+ * For the full copyright and license information, please view the
+ * LICENSE.md file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
 namespace Tedem\Alpine\Formatter;
 
 use s9e\TextFormatter\Configurator;
 
 /** Spoiler and callout BBCodes, rendered as plain HTML the theme styles. */
-class Blocks
+final class Blocks
 {
     public function __invoke(Configurator $config): void
     {

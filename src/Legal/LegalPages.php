@@ -1,5 +1,16 @@
 <?php
 
+/*
+ * This file is part of tedem/flarum-alpine.
+ *
+ * Copyright (c) Medet Erdal.
+ *
+ * For the full copyright and license information, please view the
+ * LICENSE.md file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
 namespace Tedem\Alpine\Legal;
 
 use Flarum\Settings\SettingsRepositoryInterface;
@@ -9,9 +20,9 @@ use League\CommonMark\CommonMarkConverter;
  * Terms, privacy and cookie policy pages. The text is Markdown written in
  * the admin panel; raw HTML in it is escaped and unsafe links are dropped.
  */
-class LegalPages
+final readonly class LegalPages
 {
-    public const PAGES = ['terms', 'privacy', 'cookies'];
+    public const array PAGES = ['terms', 'privacy', 'cookies'];
 
     public function __construct(private SettingsRepositoryInterface $settings)
     {
@@ -25,7 +36,7 @@ class LegalPages
     /** @return list<string> pages that have text */
     public function available(): array
     {
-        return array_values(array_filter(self::PAGES, fn (string $page) => $this->exists($page)));
+        return array_values(array_filter(self::PAGES, $this->exists(...)));
     }
 
     public function html(string $page): string

@@ -1,0 +1,95 @@
+// Role tokens and the bridge to Flarum's own variables.
+//
+// Alpine's role tokens (background, foreground, primary, border...) are the
+// same ones the MyBB theme uses. Below them, Flarum's CSS custom properties
+// are pointed at those tokens, so every core and extension component picks
+// up the Alpine look without per-component overrides.
+//
+// Only the plain light and dark modes are themed. The high-contrast modes
+// (light-hc, dark-hc) keep Flarum's own colors on purpose.
+
+:root {
+  --radius: @alpine-radius;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-xs: 0 1px 2px color-mix(in oklab, var(--color-neutral-900) 5%, transparent);
+
+  --font-sans:
+    Barlow, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+[data-theme=light] {
+  --background: var(--color-white);
+  --foreground: var(--color-neutral-950);
+  --card: var(--color-white);
+  --popover: var(--color-white);
+  --primary: var(--color-primary-600);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-neutral-100);
+  --secondary-foreground: var(--color-neutral-900);
+  --muted-foreground: var(--color-neutral-500);
+  --subtle: var(--color-neutral-100);
+  --destructive: var(--color-danger-600);
+  --destructive-foreground: var(--color-white);
+  --border: var(--color-neutral-200);
+  --input: var(--color-neutral-200);
+  --ring: var(--color-primary-500);
+  --ring-soft: color-mix(in oklab, var(--ring) 50%, transparent);
+  --surface: var(--color-neutral-50);
+}
+
+[data-theme=dark] {
+  --background: var(--color-neutral-950);
+  --foreground: var(--color-neutral-50);
+  --card: var(--color-neutral-950);
+  --popover: var(--color-neutral-900);
+  --primary: var(--color-primary-500);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-neutral-800);
+  --secondary-foreground: var(--color-neutral-50);
+  --muted-foreground: var(--color-neutral-400);
+  --subtle: var(--color-neutral-800);
+  --destructive: var(--color-danger-500);
+  --destructive-foreground: var(--color-white);
+  --border: var(--color-neutral-800);
+  --input: var(--color-neutral-700);
+  --ring: var(--color-primary-400);
+  --ring-soft: color-mix(in oklab, var(--ring) 50%, transparent);
+  --surface: var(--color-neutral-900);
+}
+
+// Flarum variables mapped onto the Alpine role tokens.
+[data-theme=light],
+[data-theme=dark] {
+  --body-bg: var(--background);
+  --body-bg-shaded: var(--surface);
+  --body-bg-light: var(--background);
+  --body-bg-faded: color-mix(in oklab, var(--background) 93%, transparent);
+  --text-color: var(--foreground);
+  --heading-color: var(--foreground);
+
+  --muted-color: var(--muted-foreground);
+  --muted-more-color: color-mix(in oklab, var(--muted-foreground) 70%, var(--background));
+
+  --control-bg: var(--secondary);
+  --control-bg-light: var(--subtle);
+  --control-bg-shaded: color-mix(in oklab, var(--secondary) 85%, var(--foreground));
+  --control-color: var(--secondary-foreground);
+  --control-danger-bg: color-mix(in oklab, var(--destructive) 15%, var(--background));
+  --control-danger-color: var(--destructive);
+
+  --header-bg: var(--background);
+  --header-color: var(--foreground);
+  --header-control-bg: var(--secondary);
+  --header-control-color: var(--secondary-foreground);
+
+  --primary-color: var(--primary);
+  --secondary-color: var(--primary);
+  --link-color: var(--primary);
+
+  --border-radius: var(--radius);
+}

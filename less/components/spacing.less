@@ -1,0 +1,143 @@
+// Spacing system: two gaps for the whole forum, loaded last so it wins.
+//
+//   --alpine-page-gap   above the content (under the header band) and above
+//                       the footer: 40px, 24px on phones.
+//   --alpine-gap        between any two blocks stacked in a column: cards,
+//                       posts, widgets, sidebar groups, toolbars and the
+//                       sections of a page: 16px, 12px on phones.
+
+:root {
+  --alpine-gap: 16px;
+
+  @media @phone {
+    --alpine-gap: 12px;
+  }
+}
+
+// --- Discussion lists (home, tags, following, search). ----------------------
+.IndexPage-toolbar {
+  margin-bottom: var(--alpine-gap);
+}
+
+.alpine-list-cards {
+  .DiscussionList-discussions {
+    gap: var(--alpine-gap);
+  }
+
+  .AlpineListEnd {
+    margin-top: var(--alpine-gap);
+  }
+}
+
+.AlpineRecent {
+  margin-top: var(--alpine-gap);
+}
+
+// --- Index sidebar: the button, the navigation and the widgets. --------------
+@media @desktop-up {
+  .Page:not(.Page--vertical) .sideNav > ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--alpine-gap);
+
+    > li {
+      margin: 0;
+    }
+
+    .item-nav .Dropdown-menu > li:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.AlpineWidgets {
+  gap: var(--alpine-gap);
+  margin: 0;
+}
+
+// --- Tags page: the buttons, the tag cards and the tag cloud. ----------------
+.Page--vertical .Page-content {
+  margin-top: var(--alpine-gap);
+}
+
+.AlpineTagGrid {
+  gap: var(--alpine-gap);
+  margin: 0 0 var(--alpine-gap);
+}
+
+// --- Discussion page. ------------------------------------------------------
+.PostStream-item > .CommentPost {
+  margin-bottom: var(--alpine-gap);
+}
+
+// The related discussions and the reply box follow the posts at the same gap.
+.AlpineRelated {
+  margin: 0 0 var(--alpine-gap);
+}
+
+.PostStream-item .ReplyPlaceholder,
+.ReplyPlaceholder {
+  margin-top: 0;
+}
+
+// Sidebar card: reply and follow, the scrubber, contents and share, evenly
+// spaced; the sections below the scrubber keep their dividing line.
+@media @tablet-up {
+  .DiscussionPage-nav > ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--alpine-gap);
+
+    > li {
+      margin: 0;
+    }
+
+    > li.item-controls + li.item-subscription {
+      margin-top: calc(8px - var(--alpine-gap));
+    }
+  }
+
+  .DiscussionPage-nav .Scrubber,
+  .DiscussionPage-nav .PostStreamScrubber {
+    margin: 0;
+  }
+
+  .DiscussionPage-nav {
+    .AlpineToc,
+    .AlpineShare {
+      margin-top: 0;
+      padding-top: var(--alpine-gap);
+    }
+  }
+}
+
+// --- Members page. ---------------------------------------------------------
+.AlpineMembers-toolbar,
+.AlpineMembers-groups {
+  margin-bottom: var(--alpine-gap);
+}
+
+// --- Pages without a sidebar: notifications, legal pages, settings. ---------
+@media @tablet-up {
+  .NotificationsPage {
+    margin: var(--alpine-page-gap) auto 0;
+  }
+}
+
+.AlpineLegal {
+  padding: var(--alpine-page-gap) 0 0;
+}
+
+// Settings: core spaces its groups with a bottom margin, the last one too.
+.SettingsPage,
+.SettingsPage > ul {
+  margin-top: 0;
+}
+
+.SettingsPage > ul > li {
+  margin-bottom: var(--alpine-gap);
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}

@@ -1,0 +1,146 @@
+// Admin panel: page header as a quiet band, widgets as Alpine cards.
+
+.AdminHeader {
+  background: color-mix(in oklab, var(--subtle) 50%, transparent);
+  border-bottom: 1px solid var(--border);
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--foreground);
+  }
+}
+
+.AdminHeader-description {
+  color: var(--muted-foreground);
+}
+
+.Widget,
+.DashboardWidget {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
+}
+
+// Cards nested inside widgets (announcements) stay flat.
+.Widget .Widget,
+.DashboardWidget .DashboardWidget {
+  box-shadow: none;
+}
+
+.AdminNav {
+  border-right: 1px solid var(--border);
+}
+
+.ExtensionListTitle {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted-foreground);
+}
+
+.ExtensionPage-header,
+.ExtensionPage .ExtensionTitle {
+  background: color-mix(in oklab, var(--subtle) 50%, transparent);
+}
+
+// Settings sections on admin pages.
+.AdminPage .Form-group .FormControl {
+  max-width: 480px;
+}
+
+// Alpine settings page: license card, section headings, Pro badges.
+.AlpineLicense {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(30rem 10rem at 0% 0%, color-mix(in oklab, var(--color-primary-500) 14%, transparent), transparent),
+    var(--card);
+  box-shadow: var(--shadow-xs);
+
+  &--pro {
+    border-color: color-mix(in oklab, var(--color-warning-500) 50%, var(--border));
+    background:
+      radial-gradient(30rem 10rem at 0% 0%, color-mix(in oklab, var(--color-warning-500) 16%, transparent), transparent),
+      var(--card);
+  }
+}
+
+.AlpineLicense-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-700));
+  color: #fff;
+  font-size: 18px;
+
+  .AlpineLicense--pro & {
+    background: linear-gradient(135deg, var(--color-warning-400), var(--color-warning-600));
+  }
+}
+
+.AlpineLicense-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.AlpineLicense-badge,
+.AlpineSettings-pro {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--color-warning-400), var(--color-warning-600));
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+
+  .AlpineLicense--free & {
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+  }
+}
+
+.AlpineSettings-pro.locked {
+  opacity: 0.85;
+}
+
+.AlpineLicense-text {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+.AlpineLicense-buy {
+  margin-top: 12px;
+}
+
+.AlpineSettings-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 32px 0 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.AlpineSettings-hint {
+  margin: -4px 0 12px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}

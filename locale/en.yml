@@ -1,0 +1,290 @@
+tedem-alpine:
+  admin:
+    description: A modern theme for Flarum, sibling of Alpine for MyBB.
+    license:
+      free_title: Alpine Free
+      pro_title: Alpine Pro is active
+      none: You are using the free edition. Enter a Pro license key below to unlock the Pro settings.
+      valid: "Licensed for {domain}. Updates until {date}."
+      invalid: This license key is not valid. Check that it was copied in full.
+      revoked: This license key has been revoked. Contact the seller.
+      domain: "This key was issued for {domain}, not for this forum's domain."
+      expired: "This key covers updates until {date}; this version was released after that. Renew to use Pro on this version."
+      buy: Get Alpine Pro
+    settings:
+      pro_hint: These settings are saved now and take effect once a Pro license is active.
+      license_label: License key
+      license_help: Paste the key from your purchase email. Saving it rebuilds the stylesheet.
+      section_features: Features
+      seo_enabled_label: Search engine and social tags
+      seo_enabled_help: Adds Open Graph, Twitter card and structured data tags, plus /sitemap.xml and /robots.txt (unless FoF Sitemap is enabled).
+      og_image_label: Share image URL
+      og_image_help: Shown when links to the forum are shared. Empty uses the logo.
+      share_enabled_label: Share buttons on discussions
+      mobile_tabbar_label: Bottom tab bar on phones
+      code_tools_label: Copy button and language label on code blocks
+      related_discussions_label: Related discussions under the last post
+      drafts_label: Save unsent posts as drafts in the browser
+      shortcuts_label: Keyboard shortcuts (press ? on the forum)
+      levels_label: Member levels from post activity
+      levels_help: Shown on posts and profiles. Points are posts plus discussions started.
+      toc_label: Table of contents for long opening posts
+      toc_help: Built from the headings of the first post, shown in the discussion sidebar.
+      recent_replies_label: Latest replies under the discussion list
+      recent_replies_help: The newest posts across the forum, shown below the list on the home and tag pages.
+      lightbox_label: Open post images full screen
+      section_pro_features: Community features
+      best_answer_label: Best answer
+      best_answer_help: "The person who started a discussion can mark a reply as the best answer; so can groups with the \"Select best answers\" permission."
+      reactions_label: Emoji reactions on posts
+      views_label: Show view counts
+      views_help: Views are counted on every edition, so the numbers are there when you upgrade.
+      members_page_label: Member directory at /members
+      members_page_help: Shown to groups with the core "View user list" permission.
+      widget_trending_label: Trending discussions card
+      widget_tags_label: Popular tags card
+      permission_best_answer: Select best answers in any discussion
+      section_discussions: Discussions
+      list_excerpt_label: Show a short excerpt of the first post in the discussion list
+      post_details_label: Show author details on posts (groups, post count, join date, original poster badge, post number)
+      postbit_label: Post layout
+      postbit_help: Vertical puts the author's card in a column beside each post, like a classic forum. Phones always use the compact header.
+      postbit_vertical: Vertical (author column)
+      postbit_horizontal: Horizontal (author in the header)
+      pattern_label: Header pattern
+      pattern_help: Drawn over category and discussion headers in the tag's color. Free uses dots.
+      pattern_dots: Dots
+      pattern_grid: Grid
+      pattern_diagonal: Diagonal lines
+      pattern_waves: Waves
+      pattern_circuit: Circuit
+      pattern_none: None
+      section_navigation: Navigation bar
+      section_footer: Footer
+      section_legal: Cookies and legal pages
+      section_widgets: Sidebar
+      section_appearance: Appearance
+      section_announcement: Announcement bar
+      section_community: Community and reading
+      nav_links_label: Navigation bar links
+      nav_links_help: "One link per line: Label | URL | icon. The icon is optional, a Font Awesome name such as fa-tags. Leave empty to hide the bar."
+      footer_about_label: About text
+      footer_about_help: Shown under the forum name in the footer. Empty uses the forum description.
+      footer_links_label: Resources links
+      footer_links_help: "One link per line: Label | URL. Shown as a footer column."
+      footer_stats_label: Show statistics and the newest member in the footer
+      cookie_enabled_label: Show the cookie consent banner
+      cookie_enabled_help: "Visitors choose \"Only necessary\" or \"Accept all\" and can change it from the footer. Script tags you add with type=\"text/plain\" and data-alpine-consent=\"all\" (e.g. analytics in Appearance → Custom Header) run only after \"Accept all\"."
+      cookie_text_label: Banner text
+      cookie_text_help: Empty uses the built-in text.
+      legal_terms_label: Terms of service
+      legal_privacy_label: Privacy policy
+      legal_cookies_label: Cookie policy
+      legal_help: "Markdown. Shown at /legal/terms, /legal/privacy and /legal/cookies and linked in the footer; empty pages are hidden. This is not legal advice: have your texts checked."
+      widget_stats_label: Forum statistics card
+      accent_label: Accent color
+      accent_help: Used for buttons, links and highlights.
+      accent_indigo: Indigo
+      accent_blue: Blue
+      accent_sky: Sky
+      accent_teal: Teal
+      accent_emerald: Emerald
+      accent_violet: Violet
+      accent_rose: Rose
+      accent_orange: Orange
+      radius_label: Corner roundness
+      radius_compact: Compact
+      radius_default: Default
+      radius_round: Round
+      list_layout_label: Discussion list layout
+      list_layout_list: List
+      list_layout_cards: Cards
+      hero_cta_label: Welcome banner button
+      hero_cta_help: A call-to-action button in the welcome banner. Needs a URL too.
+      hero_cta_url_label: Welcome banner button URL
+      hide_credit_label: Hide the "Powered by" line in the footer
+      announcement_enabled_label: Show the announcement bar
+      announcement_text_label: Announcement
+      announcement_text_help: Members can dismiss it; changing the text shows it again.
+      announcement_link_label: Announcement link
+      announcement_style_label: Style
+      style_primary: Accent
+      style_info: Info
+      style_success: Success
+      style_warning: Warning
+      style_danger: Danger
+      widget_online_label: Online members card
+      widget_top_label: Top posters card
+      widget_newest_label: Newest members card
+      hover_cards_label: Profile cards on hover
+      hover_cards_help: Hovering a member's name or avatar shows their profile card.
+      back_to_top_label: Back-to-top button
+      reading_progress_label: Reading progress bar on discussions
+  forum:
+    user:
+      posts: posts
+      discussions: discussions
+    nav_label: Site navigation
+    hero:
+      join: Join the community
+      popular: Popular discussions
+    footer:
+      members: Members
+      discussions: Discussions
+      posts: Posts
+      newest: Newest member
+      community: Community
+      resources: Resources
+      legal: Legal
+      all_discussions: All discussions
+      tags: Tags
+      settings: Settings
+      cookie_settings: Cookie settings
+      powered_by: Powered by
+      theme: theme
+    legal:
+      terms: Terms of service
+      privacy: Privacy policy
+      cookies: Cookie policy
+      missing: This page has no text yet.
+    cookie:
+      title: We use cookies
+      text: We use necessary cookies to keep you signed in and the site working. With your consent we also use optional cookies, such as analytics.
+      more: Learn more
+      necessary: Only necessary
+      accept: Accept all
+      current_necessary: "Your current choice: only necessary cookies."
+      current_all: "Your current choice: all cookies."
+    announcement:
+      more: Read more
+      dismiss: Dismiss announcement
+    tags:
+      title: Categories
+      subtitle: Pick a category to browse its discussions, or start a new one where it fits.
+      categories: "{count, plural, one {# category} other {# categories}}"
+      discussions: "{count, plural, one {# discussion} other {# discussions}}"
+      last_activity: "Active {time}"
+      empty: No discussions yet
+      more: More tags
+    related:
+      title: Related discussions
+      replies: "{count, plural, one {{formatted} reply} other {{formatted} replies}}"
+    drafts:
+      restored: Your unsent draft was restored.
+      discard: Discard draft
+    blocks:
+      button: Insert block
+      placeholder: Your text
+      spoiler: Spoiler
+      note: Note
+      tip: Tip
+      warning: Warning
+    shortcuts:
+      title: Keyboard shortcuts
+      search: Search
+      new: Start a discussion
+      move: Next / previous discussion
+      home: Go to the home page
+      tags: Go to tags
+      help: Show this list
+    levels:
+      short: "Lv {level}"
+      progress: "{points} / {next} points to the next level"
+      max: Highest level reached
+      names:
+        1: Newcomer
+        2: Member
+        3: Regular
+        4: Contributor
+        5: Active
+        6: Expert
+        7: Veteran
+        8: Master
+        9: Legend
+        10: Summit
+    toc:
+      title: Contents
+    recent:
+      title: Latest replies
+      live: Live
+      started: started
+      replied: replied in
+      deleted: Deleted user
+    list_end:
+      title: You're all caught up
+      text: "{count, plural, one {That's the only discussion here.} other {That's all {formatted} discussions.}} Got something to ask or share?"
+      tags: Browse tags
+      start: Start a discussion
+    discussion:
+      started: "Started {time}"
+      replies: "{count, plural, one {{formatted} reply} other {{formatted} replies}}"
+      reading_time: "{count} min read"
+      views: "{count, plural, one {{formatted} view} other {{formatted} views}}"
+      last_reply: "Last reply {time}"
+    post:
+      op: Original poster
+      preview: Preview
+      stat_posts: Posts
+      stat_joined: Joined
+      posts: "{count, plural, one {{formatted} post} other {{formatted} posts}}"
+      joined: "Joined {date}"
+    code:
+      copy: Copy
+      copied: Copied
+    lightbox:
+      close: Close
+    share:
+      title: Share
+      copy: Copy link
+      copied: Link copied.
+    back_to_top: Back to top
+    tabbar:
+      label: Quick navigation
+      home: Home
+      tags: Tags
+      new: New discussion
+      notifications: Alerts
+      profile: Profile
+      login: Log in
+    best_answer:
+      title: Best answer
+      solved: Solved
+      mark: Best answer
+      remove: Remove best answer
+      jump: Go to the answer
+    reactions:
+      add: Add a reaction
+      people: "{count, plural, one {# reaction} other {# reactions}}"
+      like: Like
+      love: Love
+      haha: Haha
+      wow: Wow
+      sad: Sad
+      party: Celebrate
+    members:
+      title: Members
+      subtitle: Everyone who takes part in this community.
+      count: "{count, plural, one {{formatted} member} other {{formatted} members}}"
+      search: Search members
+      sort: Sort members
+      sort_posts: Most posts
+      sort_discussions: Most discussions
+      sort_newest: Newest
+      sort_oldest: Oldest
+      sort_name: Name
+      all: Everyone
+      none: No members found.
+      unavailable: The member list is not available.
+      online: Online
+      posts: Posts
+      discussions: Discussions
+      more: Load more
+    widgets:
+      trending: Trending this week
+      trending_meta: "{count, plural, one {# new reply} other {# new replies}}"
+      tags: Popular tags
+      stats: Forum statistics
+      online: Online now
+      nobody_online: Nobody else is online right now.
+      top: Top posters
+      newest: Newest members

@@ -1,0 +1,1295 @@
+// Free features (code tools, image viewer, share, mobile tab bar, tag cloud)
+// and Pro community features (best answer, reactions, views, members).
+
+// --- Code blocks. -------------------------------------------------------------
+.Post-body pre.AlpineCode {
+  position: relative;
+  padding-top: 40px;
+}
+
+.AlpineCode-tools {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 6px 0 14px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--secondary) 60%, transparent);
+  font-family: var(--font-sans, inherit);
+  font-size: 11px;
+  user-select: none;
+}
+
+.AlpineCode-lang {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.AlpineCode-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+
+  &:hover {
+    background: var(--card);
+    color: var(--foreground);
+  }
+
+  &.is-copied {
+    color: var(--color-success-500);
+  }
+}
+
+// --- Image viewer. --------------------------------------------------------------
+.alpine-lightbox .Post-body img:not(.emoji) {
+  cursor: zoom-in;
+}
+
+.alpine-noscroll {
+  overflow: hidden;
+}
+
+.AlpineLightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.86);
+  backdrop-filter: blur(4px);
+  cursor: zoom-out;
+  animation: alpine-fade 0.15s ease-out;
+
+  &.is-closing {
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.6);
+    object-fit: contain;
+  }
+}
+
+.AlpineLightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 18px;
+  color: #fff;
+  cursor: pointer;
+}
+
+@keyframes alpine-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+// --- Share. -------------------------------------------------------------------
+// The menu item is for phones only; elsewhere the row in the sidebar shows.
+.AlpineShare-menuItem {
+  @media @tablet-up {
+    display: none !important;
+  }
+}
+
+@media @phone {
+  .DiscussionPage-nav .item-alpineShare {
+    display: none;
+  }
+}
+
+.AlpineShare {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.AlpineShare-title {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.AlpineShare-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.AlpineShare-button {
+  --share: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  font-size: 14px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+
+  &:hover {
+    transform: translateY(-1px);
+    border-color: var(--share);
+    background: var(--share);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  &--x { --share: #000; }
+  &--facebook { --share: #1877f2; }
+  &--linkedin { --share: #0a66c2; }
+  &--reddit { --share: #ff4500; }
+  &--whatsapp { --share: #25d366; }
+  &--telegram { --share: #229ed9; }
+
+  &.is-copied {
+    border-color: var(--color-success-500);
+    color: var(--color-success-500);
+  }
+}
+
+// --- Mobile tab bar. --------------------------------------------------------
+.AlpineTabBar {
+  display: none;
+}
+
+@media @phone {
+  .alpine-has-tabbar {
+    .App {
+      padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    }
+
+    .AlpineFooter {
+      padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    }
+
+    .AlpineToTop {
+      bottom: calc(80px + env(safe-area-inset-bottom));
+    }
+  }
+
+  .AlpineTabBar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 900;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    height: calc(60px + env(safe-area-inset-bottom));
+    padding: 0 4px env(safe-area-inset-bottom);
+    border-top: 1px solid var(--border);
+    background: color-mix(in oklab, var(--background) 88%, transparent);
+    backdrop-filter: blur(14px);
+  }
+
+  // Out of the way while writing.
+  body:has(.Composer.visible) .AlpineTabBar,
+  body:has(.Modal) .AlpineTabBar {
+    display: none;
+  }
+}
+
+.AlpineTabBar-item {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  cursor: pointer;
+
+  &.active {
+    color: var(--primary);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 24px;
+      height: 3px;
+      border-radius: 0 0 3px 3px;
+      background: var(--primary);
+    }
+  }
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  .Avatar {
+    --size: 22px;
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+    line-height: 22px;
+  }
+}
+
+.AlpineTabBar-icon {
+  position: relative;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.AlpineTabBar-badge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--color-danger-500);
+  font-size: 10px;
+  line-height: 16px;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--background);
+}
+
+.AlpineTabBar-compose {
+  flex: 0 0 auto;
+  margin: 0 6px;
+
+  .AlpineTabBar-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-700));
+    font-size: 18px;
+    color: #fff;
+    box-shadow: 0 8px 18px -8px color-mix(in oklab, var(--color-primary-500) 80%, transparent);
+  }
+}
+
+// --- Widgets: trending and tags. --------------------------------------------
+.AlpineWidget-topic {
+  align-items: flex-start;
+}
+
+.AlpineWidget-topicText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  .AlpineWidget-name {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    line-height: 1.35;
+  }
+}
+
+.AlpineWidget-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+
+  .AlpineChip {
+    padding: 3px 4px 3px 10px;
+  }
+}
+
+// --- Best answer. ---------------------------------------------------------------
+.Badge--alpineSolved {
+  --badge-bg: var(--color-success-500);
+  --badge-color: #fff;
+}
+
+.Post--alpineBest.CommentPost {
+  border-color: color-mix(in oklab, var(--color-success-500) 55%, var(--border));
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-success-500) 14%, transparent), var(--shadow-xs);
+}
+
+.AlpineBestPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--color-success-500);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  color: #fff;
+}
+
+.Post-footer .item-alpineBestAnswerBox,
+.Post-footer .item-alpineReactions {
+  display: block;
+  flex-basis: 100%;
+  width: 100%;
+}
+
+.AlpineBestAnswer {
+  margin: 4px 0 12px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in oklab, var(--color-success-500) 40%, var(--border));
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--color-success-500) 7%, var(--card));
+}
+
+.AlpineBestAnswer-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.AlpineBestAnswer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-success-600);
+}
+
+.AlpineBestAnswer-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+
+  .Avatar {
+    --size: 20px;
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+    line-height: 20px;
+  }
+}
+
+.AlpineBestAnswer-time {
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+.AlpineBestAnswer-text {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--foreground);
+}
+
+.AlpineBestAnswer-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-success-600);
+}
+
+.Button.AlpineBestAnswer-action:hover {
+  color: var(--color-success-600);
+}
+
+// --- Reactions. -----------------------------------------------------------------
+.Post-footer .item-alpineReactions {
+  margin-bottom: 4px;
+}
+
+.AlpineReactions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.AlpineReactions-pill,
+.AlpineReactions-addButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  font: inherit;
+  font-size: 13px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, transform 0.1s;
+
+  &:hover {
+    border-color: color-mix(in oklab, var(--primary) 45%, var(--border));
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+.AlpineReactions-pill.is-mine {
+  border-color: color-mix(in oklab, var(--primary) 55%, transparent);
+  background: color-mix(in oklab, var(--primary) 14%, transparent);
+  color: var(--primary);
+}
+
+.AlpineReactions-emoji {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.AlpineReactions-count {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.AlpineReactions-add,
+.AlpineReactions-whoWrap {
+  position: relative;
+}
+
+.AlpineReactions-addButton {
+  padding: 0 9px;
+  border-style: dashed;
+
+  .AlpineReactions-plus {
+    margin-left: -3px;
+    font-size: 8px;
+  }
+}
+
+.AlpineReactions-picker {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  z-index: 50;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--popover);
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.35);
+  animation: alpine-rise 0.12s ease-out;
+
+  button {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.12s, background-color 0.12s;
+
+    &:hover {
+      transform: scale(1.25) translateY(-2px);
+    }
+
+    &.is-mine {
+      background: color-mix(in oklab, var(--primary) 18%, transparent);
+    }
+  }
+}
+
+.AlpineReactions-who {
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--foreground);
+    text-decoration: underline;
+  }
+}
+
+.AlpineReactions-popover {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  z-index: 50;
+  width: max-content;
+  max-width: 280px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--popover);
+  font-size: 12px;
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.35);
+}
+
+.AlpineReactions-group {
+  display: flex;
+  gap: 8px;
+  padding: 4px 0;
+
+  & + & {
+    border-top: 1px solid var(--border);
+  }
+}
+
+.AlpineReactions-groupEmoji {
+  font-size: 15px;
+}
+
+.AlpineReactions-names {
+  line-height: 1.5;
+  color: var(--muted-foreground);
+
+  a {
+    font-weight: 600;
+    color: var(--foreground);
+  }
+}
+
+// --- Views in the list. -----------------------------------------------------------
+.DiscussionListItem-stats {
+  display: flex;
+  gap: 6px;
+}
+
+.AlpineListViews {
+  background: transparent;
+}
+
+@media @phone {
+  .AlpineListViews {
+    display: none;
+  }
+}
+
+// --- Members page. ---------------------------------------------------------------
+.AlpineMembers-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.AlpineMembers-search {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+  margin: 0;
+
+  .icon {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: var(--muted-foreground);
+    pointer-events: none;
+  }
+
+  .FormControl {
+    padding-left: 36px;
+  }
+}
+
+.AlpineMembers-sort {
+  width: auto;
+  min-width: 160px;
+}
+
+.AlpineMembers-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+
+  .AlpineChip {
+    cursor: pointer;
+
+    &.is-active {
+      border-color: var(--chip-color);
+      background: color-mix(in oklab, var(--chip-color) 16%, var(--card));
+    }
+  }
+}
+
+.AlpineMembers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.AlpineMember {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  text-align: center;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.15s, box-shadow 0.15s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -16px color-mix(in oklab, var(--member-color) 70%, transparent);
+  }
+}
+
+.AlpineMember-cover {
+  align-self: stretch;
+  height: 56px;
+  margin: 0 -14px;
+  background:
+    radial-gradient(12rem 5rem at 100% 0%, rgba(255, 255, 255, 0.25), transparent 70%),
+    linear-gradient(135deg, var(--member-color), color-mix(in oklab, var(--member-color) 55%, #000));
+}
+
+.AlpineMember-avatar {
+  position: relative;
+  margin-top: -32px;
+
+  .Avatar {
+    --size: 64px;
+    width: 64px;
+    height: 64px;
+    font-size: 26px;
+    line-height: 64px;
+    box-shadow: 0 0 0 4px var(--card);
+  }
+}
+
+.AlpineMember-online {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-success-500);
+  box-shadow: 0 0 0 3px var(--card);
+}
+
+.AlpineMember-name {
+  margin-top: 8px;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--foreground);
+
+  &:hover {
+    color: var(--primary);
+    text-decoration: none;
+  }
+}
+
+.AlpineMember-groups {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.AlpineMember-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-self: stretch;
+  margin: 12px 0 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  div + div {
+    border-left: 1px solid var(--border);
+  }
+
+  dt {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  dd {
+    margin: 0;
+    padding-bottom: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  dt {
+    padding-top: 6px;
+  }
+}
+
+.AlpineMember-joined {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.AlpineMembers-empty {
+  padding: 32px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-xl);
+  text-align: center;
+  color: var(--muted-foreground);
+}
+
+.AlpineMembers-more {
+  margin-top: 20px;
+  text-align: center;
+}
+
+// Discussion sidebar: the main action ("Log In to Reply", or longer labels in
+// other languages) wraps instead of being cut off with an ellipsis.
+@media @tablet-up {
+  .DiscussionPage-nav .SplitDropdown-button {
+    gap: 6px;
+    height: auto;
+    min-height: 36px;
+    padding-left: 12px;
+    padding-right: 10px;
+
+    .Button-label {
+      overflow: visible;
+      white-space: normal;
+      text-overflow: clip;
+      line-height: 1.2;
+      text-align: left;
+    }
+  }
+}
+
+// --- Notifications page (and the empty state of every header list). ---------
+.NotificationsPage {
+  @media @tablet-up {
+    max-width: 760px;
+    margin: 32px auto;
+    padding: 0 16px;
+
+    .HeaderList {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      background: var(--card);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .HeaderList-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in oklab, var(--subtle) 50%, transparent);
+
+      h4 {
+        font-size: 15px;
+        font-weight: 650;
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--foreground);
+      }
+    }
+
+    .HeaderList-content {
+      max-height: none;
+    }
+  }
+}
+
+.HeaderList-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 36px 16px;
+  color: var(--muted-foreground);
+
+  &::before {
+    content: "";
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background:
+      center / 20px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"),
+      linear-gradient(135deg, var(--color-primary-400), var(--color-primary-600));
+    box-shadow: 0 10px 20px -12px var(--color-primary-500);
+  }
+}
+
+// Empty discussion list ("no discussions here").
+.DiscussionList > .Placeholder {
+  padding: 40px 16px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-xl);
+  background: transparent;
+}
+
+// Composer: the tag picker reads as a chip, not a bare grey button.
+.DiscussionComposer-changeTags {
+  .TagLabel {
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .TagLabel.untagged {
+    border: 1px dashed color-mix(in oklab, var(--primary) 45%, var(--border));
+    background: color-mix(in oklab, var(--primary) 6%, transparent);
+    color: var(--primary);
+
+    &::before {
+      content: "+";
+      margin-right: 5px;
+      font-weight: 700;
+    }
+  }
+
+  &:hover .TagLabel.untagged {
+    background: color-mix(in oklab, var(--primary) 12%, transparent);
+  }
+}
+
+// --- Related discussions. --------------------------------------------------
+.AlpineRelated {
+  margin: 24px 0 8px;
+}
+
+.AlpineRelated-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+
+  .icon {
+    color: var(--primary);
+  }
+}
+
+.AlpineRelated-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.AlpineRelated-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  height: 100%;
+  padding: 14px 16px 14px 18px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  color: var(--foreground);
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--tag-color, var(--primary));
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--tag-color, var(--primary)) 45%, var(--border));
+    box-shadow: 0 12px 24px -16px color-mix(in oklab, var(--tag-color, var(--primary)) 70%, transparent);
+    text-decoration: none;
+  }
+}
+
+.AlpineRelated-name {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.AlpineRelated-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+// --- Spoilers and callouts. -------------------------------------------------
+.Post-body .AlpineSpoiler,
+.ComposerBody-preview .AlpineSpoiler {
+  margin: 12px 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--secondary);
+
+  > summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: "▸";
+      color: var(--primary);
+      transition: transform 0.15s;
+    }
+  }
+
+  &[open] > summary {
+    border-bottom: 1px solid var(--border);
+
+    &::before {
+      transform: rotate(90deg);
+    }
+  }
+
+  .AlpineSpoiler-label::before {
+    content: var(--alpine-label-spoiler, "Spoiler");
+  }
+}
+
+.AlpineSpoiler-body {
+  padding: 12px 14px;
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.AlpineCallout {
+  --callout: var(--color-info-500);
+  margin: 12px 0;
+  padding: 12px 14px 12px 16px;
+  border: 1px solid color-mix(in oklab, var(--callout) 35%, var(--border));
+  border-left: 4px solid var(--callout);
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--callout) 8%, var(--card));
+
+  &--tip {
+    --callout: var(--color-success-500);
+  }
+
+  &--warning {
+    --callout: var(--color-warning-500);
+  }
+}
+
+.AlpineCallout-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--callout);
+
+  .AlpineCallout--note &::before {
+    content: "ⓘ  " var(--alpine-label-note, "Note");
+  }
+
+  .AlpineCallout--tip &::before {
+    content: "✦  " var(--alpine-label-tip, "Tip");
+  }
+
+  .AlpineCallout--warning &::before {
+    content: "⚠  " var(--alpine-label-warning, "Warning");
+  }
+}
+
+.AlpineCallout-body {
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Editor: the "Insert block" menu opens upwards, above the button. It is
+// fixed so the sideways-scrolling toolbar does not clip it.
+.AlpineBlocks .Dropdown-menu.AlpineBlocks-menu {
+  position: fixed;
+  top: auto;
+  right: auto;
+  z-index: 1100;
+  min-width: 170px;
+  margin: 0;
+  white-space: normal;
+
+  // The toolbar lays its items out in a row; the menu is a column.
+  > li {
+    display: block;
+    margin: 0;
+  }
+
+  .Button {
+    width: 100%;
+  }
+}
+
+// --- Keyboard shortcuts. -----------------------------------------------------
+.DiscussionListItem.is-kbdFocus {
+  box-shadow: inset 3px 0 0 var(--primary);
+  background: color-mix(in oklab, var(--primary) 6%, transparent);
+}
+
+.AlpineShortcuts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+
+    & + li {
+      border-top: 1px solid var(--border);
+    }
+  }
+
+  kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    margin-left: 4px;
+    padding: 0 7px;
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: var(--radius-sm);
+    background: var(--secondary);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+}
+
+.AlpineShortcuts-or {
+  margin-left: 4px;
+  color: var(--muted-foreground);
+}
+
+// --- Levels. ---------------------------------------------------------------
+.AlpineLevel {
+  --level: var(--color-primary-500);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border: 1px solid color-mix(in oklab, var(--level) 40%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--level) 12%, transparent);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  color: color-mix(in oklab, var(--level) 80%, var(--foreground));
+  white-space: nowrap;
+
+  .icon {
+    font-size: 9px;
+  }
+
+  &--1,
+  &--2 {
+    --level: #64748b;
+  }
+
+  &--3,
+  &--4 {
+    --level: #0ea5e9;
+  }
+
+  &--5,
+  &--6 {
+    --level: #10b981;
+  }
+
+  &--7,
+  &--8 {
+    --level: #8b5cf6;
+  }
+
+  &--9,
+  &--10 {
+    --level: #f59e0b;
+  }
+}
+
+.AlpineLevel-name {
+  margin-left: 2px;
+  font-weight: 600;
+}
+
+.AlpineLevelCard {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.AlpineLevelCard-bar {
+  position: relative;
+  width: 110px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--secondary);
+
+  > span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--color-primary-400), var(--color-primary-600));
+  }
+}
+
+.AlpineLevelCard-text {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+// --- Table of contents. --------------------------------------------------------
+.AlpineToc {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 2px solid var(--border);
+  }
+}
+
+.AlpineToc-title {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.AlpineToc-item {
+  a {
+    display: block;
+    margin-left: -2px;
+    padding: 4px 0 4px 12px;
+    border-left: 2px solid transparent;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--muted-foreground);
+
+    &:hover {
+      border-left-color: var(--primary);
+      color: var(--foreground);
+      text-decoration: none;
+    }
+  }
+
+  &--1 a {
+    padding-left: 24px;
+  }
+
+  &--2 a,
+  &--3 a {
+    padding-left: 36px;
+    font-size: 12px;
+  }
+}
+
+@media @phone {
+  .DiscussionPage-nav .item-alpineToc {
+    display: none;
+  }
+}

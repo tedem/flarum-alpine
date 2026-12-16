@@ -4,7 +4,7 @@
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/). `commitlint.config.js` checks most of the rules below on every commit, with [`@tedem/commitlint-plugin-copyedit`](https://github.com/tedem/commitlint-plugin-copyedit): the form of the message, and these:
 
-- **The type fits the files:** a `docs` commit changes only Markdown or comments, a `chore` neither the extension's code nor its tests, and so on, as [Choosing the type](#choosing-the-type) says. A commit that fails this is either the wrong type or two changes to split.
+- **The type fits the files:** a `docs` commit changes only Markdown, the README images or comments, a `chore` neither the extension's code nor its tests, and so on, as [Choosing the type](#choosing-the-type) says. A commit that fails this is either the wrong type or two changes to split.
 - **The subject starts with a verb:** from `@tedem/commitlint-plugin-copyedit`'s list. A verb missing there is added in `commitlint.config.js` (`subject-starts-with-verb`, `add`) in the same commit.
 - **Names keep their spelling,** from that plugin's list and the project's own names in `commitlint.config.js`.
 - **Code is in backticks:** file names, commands, calls, static members, variables and flags.
@@ -74,7 +74,7 @@ The [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) speci
 | `fix`      | A bug fix: the extension did something wrong, or a value was wrong                            |
 | `refactor` | A change to the extension's code or tests that neither fixes a bug nor adds a feature         |
 | `perf`     | A change to the extension's code made for speed or lower resource use                         |
-| `docs`     | Documentation only: `README.md`, `CONTRIBUTING.md`, comments                                  |
+| `docs`     | Documentation only: `README.md`, `CONTRIBUTING.md`, the README images in `.github/assets`, comments |
 | `test`     | Tests only: new tests, or tests corrected, while the extension's code stays as it is          |
 | `style`    | Formatting only (whitespace, ordering, quotes), what `composer lint` would change             |
 | `build`    | Releases, dependencies and how the package is made (Composer, npm, webpack, `.gitattributes`) |

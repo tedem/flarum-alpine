@@ -1,5 +1,7 @@
 # Alpine for Flarum
 
+![Alpine for Flarum: a modern theme for Flarum 2 in light and dark mode, on desktop and phone](.github/assets/banner.jpg)
+
 A modern, all-in-one theme for Flarum 2: every page redesigned, light and dark mode, a phone-friendly layout and built-in community features. It is the sibling of [Alpine for MyBB](https://tedem.dev).
 
 ## Details
@@ -7,6 +9,23 @@ A modern, all-in-one theme for Flarum 2: every page redesigned, light and dark m
 - **Flarum Version:** 2.0 or newer
 - **PHP Version:** 8.3 or newer, with the `sodium` extension
 - **Languages:** English and Turkish.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" valign="top"><img src=".github/assets/screenshots/index.jpg" alt="The discussion list in light mode, with tags, statistics and trending discussions"><br><sub>Discussion list</sub></td>
+    <td align="center" valign="top"><img src=".github/assets/screenshots/index-dark.jpg" alt="The discussion list in dark mode"><br><sub>Dark mode</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src=".github/assets/screenshots/discussion.jpg" alt="A discussion with the author beside each post, a note block, a code block and the table of contents"><br><sub>Discussion</sub></td>
+    <td align="center" valign="top"><img src=".github/assets/screenshots/tags.jpg" alt="The tags page with a card for each tag"><br><sub>Tags</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src=".github/assets/screenshots/profile.jpg" alt="A member profile in dark mode, with the level and progress bar"><br><sub>Member profile</sub></td>
+    <td align="center" valign="top"><img src=".github/assets/screenshots/mobile-dark.jpg" alt="The discussion list on a phone in dark mode, with the bottom navigation bar" width="220"><br><sub>Phone</sub></td>
+  </tr>
+</table>
 
 ## Editions
 

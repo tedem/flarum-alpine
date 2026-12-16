@@ -1,0 +1,126 @@
+// Header, ported from the MyBB theme: a 3px brand strip on top, a soft
+// colored glow behind the logo and the user menu, and a gradient brand mark.
+
+.App-header {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+  isolation: isolate;
+
+  // Brand strip.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-primary-500), var(--color-info-500), var(--color-accent-500));
+    z-index: 1;
+  }
+
+  // Glow in the corners.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(40rem 8rem at 0% 0%, color-mix(in oklab, var(--color-primary-500) 14%, transparent), transparent),
+      radial-gradient(30rem 8rem at 100% 0%, color-mix(in oklab, var(--color-info-500) 12%, transparent), transparent);
+  }
+}
+
+.Header-title {
+  // Core's h1 keeps a tall line box with the link at its top, which put the
+  // brand 5px above the icons on the right. Center it in the bar instead.
+  display: flex;
+  align-items: center;
+  align-self: center;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--foreground);
+  }
+}
+
+.Header-logo {
+  border-radius: var(--radius-md);
+}
+
+// The forum's initial in a gradient tile, when no logo is uploaded.
+.AlpineBrand-mark {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--color-primary-400), var(--color-primary-700));
+  box-shadow: 0 4px 10px -2px color-mix(in oklab, var(--color-primary-500) 45%, transparent), 0 0 0 2px color-mix(in oklab, var(--color-primary-500) 20%, transparent);
+
+  svg {
+    display: block;
+  }
+
+  .AlpineMark-back {
+    fill: #fff;
+    fill-opacity: 0.5;
+  }
+
+  .AlpineMark-front {
+    fill: #fff;
+  }
+
+  .AlpineMark-snow {
+    fill: var(--color-primary-200);
+  }
+}
+
+// Header controls (search, theme, sign up, log in) are ghost buttons.
+.Header-controls > li > .Button,
+.Header-controls .Dropdown-toggle.Button {
+  --button-bg: transparent;
+  --button-color: var(--foreground);
+  --button-bg-hover: var(--subtle);
+  --button-bg-active: var(--subtle);
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+// "Sign Up" is the one emphasised action, as "Register" is in MyBB. Core
+// renders it as `.Button--link`, whose background is `transparent !important`.
+.Header-controls .item-signUp > .Button {
+  color: var(--primary-foreground);
+  background: var(--primary) !important;
+  box-shadow: 0 4px 10px -4px color-mix(in oklab, var(--primary) 60%, transparent);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--primary-foreground);
+    background: color-mix(in oklab, var(--primary) 90%, transparent) !important;
+  }
+}
+
+.Header-controls .item-logIn > .Button:hover {
+  color: var(--foreground);
+  background: var(--subtle) !important;
+}
+
+// Search field: Alpine `.input` with a "/" hint.
+.Search-input {
+  .FormControl,
+  input {
+    border-radius: var(--radius-md);
+    background: color-mix(in oklab, var(--subtle) 60%, transparent);
+    border-color: var(--border);
+  }
+}

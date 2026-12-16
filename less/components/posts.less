@@ -1,0 +1,366 @@
+// Discussion page: posts as Alpine cards, like the MyBB theme's post bit.
+
+:root {
+  // Core lays posts out as a grid: avatar column + content.
+  --avatar-column-width: 80px;
+}
+
+.PostStream-item > .CommentPost {
+  margin: 0 0 12px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
+}
+
+.ReplyPlaceholder {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+
+  &:hover {
+    border-color: var(--ring);
+  }
+}
+
+.PostUser .Avatar {
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.PostUser-name .username {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.PostMeta {
+  color: var(--muted-foreground);
+}
+
+.Post-body {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--foreground);
+}
+
+.Post-actions .Button,
+.Post-footer .Button {
+  box-shadow: none;
+}
+
+// Event posts ("renamed", "tagged") stay light.
+.EventPost {
+  color: var(--muted-foreground);
+}
+
+// --- One layout for the whole discussion page. ------------------------------
+// The header, the posts, related discussions and the reply box all start at
+// the same left edge as the header title; the sidebar is a single card that
+// starts level with the first post.
+
+// Core draws a hairline between posts: the cards already separate them.
+.PostStream-item:has(+ .PostStream-item)::after {
+  display: none;
+}
+
+.PostStream-item > .CommentPost {
+  margin-bottom: 16px;
+}
+
+// The reply box: the same card as the posts, dashed until you write.
+.PostStream-item .ReplyPlaceholder,
+.ReplyPlaceholder {
+  margin: 8px 0 0;
+  width: 100%;
+  padding: 16px 20px;
+  border: 1px dashed color-mix(in oklab, var(--foreground) 18%, var(--border));
+  border-radius: var(--radius-xl);
+  background: color-mix(in oklab, var(--card) 60%, transparent);
+  transition: border-color 0.15s, background-color 0.15s;
+
+  &:hover {
+    border-color: var(--primary);
+    background: var(--card);
+  }
+}
+
+.AlpineRelated {
+  margin: 28px 0 20px;
+}
+
+@media @tablet-up {
+  .DiscussionPage {
+    --gap: 32px;
+
+    .Page-content {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: none;
+      margin: var(--alpine-page-gap) 0 0;
+    }
+  }
+
+  .DiscussionPage-nav {
+    padding-top: var(--alpine-page-gap);
+    top: calc(var(--header-height) - 8px);
+
+    > ul {
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      background: var(--card);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .Scrubber-scrollbar {
+      height: 200px;
+    }
+  }
+}
+
+@media @desktop-hd {
+  .DiscussionPage {
+    --sidebar-width: 250px;
+  }
+}
+
+// The header lines up with the content below it, and ends on the same rule.
+.Hero.AlpineDiscussionHero {
+  padding: 32px 0 28px;
+}
+
+// --- Vertical post bit. -------------------------------------------------------
+// The author's card in a tinted column beside the post (tablet and up). The
+// header keeps only the time, edit marker and post number.
+.AlpinePostbit {
+  display: none;
+}
+
+@media @tablet-up {
+  .alpine-postbit-vertical {
+    .PostStream-item > .CommentPost {
+      padding: 0;
+    }
+
+    .CommentPost .Post-container {
+      grid-template-columns: 184px minmax(0, 1fr);
+    }
+
+    .CommentPost .Post-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 22px 14px;
+      border-right: 1px solid var(--border);
+      border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+      background:
+        radial-gradient(12rem 8rem at 50% 0%, color-mix(in oklab, var(--primary) 9%, transparent), transparent 70%),
+        color-mix(in oklab, var(--subtle) 55%, transparent);
+      text-align: center;
+
+      .Post-avatar {
+        --size: 84px;
+        width: 84px;
+        height: 84px;
+        font-size: 34px;
+        line-height: 84px;
+        box-shadow: 0 0 0 3px var(--card), 0 0 0 4px var(--border);
+      }
+
+      > a,
+      > .Post-avatar {
+        position: relative;
+      }
+    }
+
+    .PostStream-item[data-number="1"] .CommentPost .Post-side {
+      border-top-left-radius: calc(var(--radius-xl) - 2px);
+    }
+
+    .CommentPost .Post-main {
+      padding: 18px 22px 18px;
+    }
+
+    .CommentPost .AlpinePostbit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    // The details now live in the column: the header keeps the rest.
+    .CommentPost .Post-header {
+      > .PostUser,
+      .item-user,
+      .item-alpineLevel,
+      .item-alpineOp,
+      .item-alpineAuthor,
+      [class^="item-alpineGroup"],
+      [class*=" item-alpineGroup"] {
+        display: none;
+      }
+    }
+
+    // Core floats the badges over the avatar column: they are in the card.
+    .CommentPost .PostUser-badges {
+      display: none;
+    }
+
+    // Core shrinks the side column of a post being written to 32px.
+    .CommentPost.editing .Post-side {
+      width: auto;
+    }
+
+    .ReplyPlaceholder .Post-container {
+      grid-template-columns: var(--avatar-column-width) 1fr;
+    }
+  }
+}
+
+.AlpinePostbit-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+
+  &:hover {
+    color: var(--primary);
+    text-decoration: none;
+  }
+}
+
+.AlpinePostbit-online {
+  display: inline-flex;
+
+  .UserOnline {
+    position: static;
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-success-500);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-success-500) 22%, transparent);
+
+    .icon {
+      display: none;
+    }
+  }
+}
+
+.AlpinePostbit-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+
+  .AlpineLevel-name {
+    display: none;
+  }
+}
+
+.AlpinePostbit-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  .Badge {
+    --size: 22px;
+    margin: 0;
+  }
+}
+
+.AlpinePostbit-stats {
+  display: grid;
+  width: 100%;
+  margin: 4px 0 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  font-size: 12px;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+
+    & + div {
+      border-top: 1px solid var(--border);
+    }
+  }
+
+  dt {
+    color: var(--muted-foreground);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground);
+  }
+}
+
+
+// --- Live preview of a reply or an edit. --------------------------------------
+// Core fades it to half opacity; it reads as the real post instead, framed by
+// a dashed accent line and tagged "Preview".
+.PostStream-item > .CommentPost.editing,
+.CommentPost.editing {
+  top: 0;
+  opacity: 1;
+  border: 1px dashed color-mix(in oklab, var(--primary) 55%, var(--border));
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 8%, transparent);
+}
+
+.CommentPost.editing .Post-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  > .PostUser {
+    margin: 0;
+  }
+}
+
+.AlpinePreviewTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 10px;
+  border: 1px solid color-mix(in oklab, var(--primary) 35%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 20px;
+  text-transform: uppercase;
+  color: var(--primary);
+
+  .icon {
+    font-size: 11px;
+  }
+}
+
+// Empty preview: a quiet hint line instead of a blank card body.
+.CommentPost.editing .Post-body:empty::before,
+.CommentPost.editing .ComposerPostPreview:empty::before {
+  content: "…";
+  color: var(--muted-foreground);
+}

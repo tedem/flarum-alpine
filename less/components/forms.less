@@ -1,0 +1,46 @@
+// Form controls, ported from mybb-alpine `.input`.
+
+.FormControl {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--foreground);
+  font-size: 14px;
+  box-shadow: var(--shadow-xs);
+  transition: color 0.15s, border-color 0.15s, box-shadow 0.15s;
+
+  &::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  &:focus,
+  &.focus {
+    background: transparent;
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px var(--ring-soft);
+    outline: none;
+  }
+
+  &[disabled],
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  [data-theme=dark] & {
+    background: color-mix(in oklab, var(--input) 30%, transparent);
+  }
+}
+
+.Form-group > label,
+.Form-group > .label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.helpText {
+  color: var(--muted-foreground);
+}

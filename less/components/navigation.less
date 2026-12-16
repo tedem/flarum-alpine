@@ -1,0 +1,66 @@
+// Side navigation, tag labels and the welcome hero.
+
+// Side menu rows: Alpine `.menu-item`. The selectors match core's
+// sideNav.less, which only expands the menu into a list on wider screens.
+@media @expand-side-nav {
+  .sideNav .Dropdown--select .Dropdown-menu {
+    > li {
+      margin-bottom: 2px;
+    }
+
+    > li > a {
+      min-height: 32px;
+      padding: 6px 12px;
+      gap: 12px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      color: var(--muted-foreground);
+      transition: background-color 0.15s, color 0.15s;
+
+      &:hover {
+        background: var(--subtle);
+        color: var(--foreground);
+      }
+    }
+
+    > li.active > a {
+      background: var(--subtle);
+      color: var(--foreground);
+      font-weight: 500;
+
+      .Button-icon {
+        color: var(--primary);
+      }
+    }
+  }
+}
+
+// Tag labels: Alpine `.badge-secondary`.
+.TagLabel {
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  font-size: 12px;
+  padding: 2px 8px;
+}
+
+.TagLabel:not(.colored) {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+// Welcome hero: a quiet band instead of a full-color banner.
+.Hero {
+  background: color-mix(in oklab, var(--subtle) 50%, transparent);
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+}
+
+.Hero-title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.Hero-subtitle {
+  color: var(--muted-foreground);
+}

@@ -1,0 +1,107 @@
+// Composer: a card docked to the bottom of the screen, with a quiet,
+// borderless writing area like the MyBB theme's post editor.
+
+.Composer {
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: var(--card);
+  box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, 0.25);
+}
+
+.ComposerBody-header {
+  gap: 8px;
+}
+
+// Title field: large and borderless, the editor's headline.
+.Composer .DiscussionComposer-title,
+.Composer .DiscussionComposer-title:focus {
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+// Writing area: no box, the card is the frame. (No top padding: core sizes
+// the area to fill the window allowing for its bottom padding only, so top
+// padding pushed the toolbar row past the bottom edge.)
+.Composer .TextEditor .TextEditor-editor,
+.Composer .TextEditor .TextEditor-editor:focus {
+  padding: 0 0 4px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+// Toolbar row under the editor: the send button, preview and the formatting
+// buttons on one centered line. Core stretches the row across the whole
+// window (avatar column included) and pads it back in by 20px.
+.Composer .TextEditor-controls {
+  border-top: 1px solid var(--border);
+}
+
+@media @tablet-up {
+  .Composer .TextEditor-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+
+    > li {
+      display: flex;
+      align-items: center;
+      flex: none;
+      margin: 0;
+    }
+
+    .item-submit {
+      margin-right: 6px;
+    }
+
+    .TextEditor-toolbar,
+    .MarkdownToolbar {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .fullScreen & {
+      padding: 16px 0;
+      border-top: 0;
+    }
+  }
+}
+
+.TextEditor-toolbar .Button,
+.MarkdownToolbar .Button {
+  --button-bg: transparent;
+  --button-color: var(--muted-foreground);
+  --button-bg-hover: var(--subtle);
+  --button-bg-active: var(--subtle);
+  min-height: 32px;
+  min-width: 32px;
+  padding: 4px 8px;
+  box-shadow: none;
+
+  &:hover {
+    --button-color: var(--foreground);
+  }
+}
+
+// "Choose tags" pill above the title.
+.DiscussionComposer-changeTags .Button,
+.DiscussionComposer-changeTags > .TagsLabel {
+  border-radius: var(--radius-sm);
+}
+
+// Window controls (minimise, full screen, close).
+.Composer-controls .Button {
+  --button-bg: transparent;
+  --button-bg-hover: var(--subtle);
+  box-shadow: none;
+}

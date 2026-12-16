@@ -1,0 +1,116 @@
+// Buttons, ported from mybb-alpine `.btn` and its variants.
+//
+// Flarum colors buttons through `--button-*` custom properties, set per
+// variant. Pointing those at the Alpine role tokens covers every core and
+// extension button.
+
+[data-theme=light],
+[data-theme=dark] {
+  // Default button: Alpine `.btn-dark` (low-emphasis solid).
+  --button-color: var(--secondary-foreground);
+  --button-bg: var(--secondary);
+  --button-bg-hover: color-mix(in oklab, var(--secondary) 80%, var(--foreground) 8%);
+  --button-bg-active: color-mix(in oklab, var(--secondary) 70%, var(--foreground) 12%);
+  --button-bg-disabled: var(--secondary);
+
+  // Primary: Alpine `.btn-primary`.
+  --button-primary-color: var(--primary-foreground);
+  --button-primary-bg: var(--primary);
+  --button-primary-bg-hover: color-mix(in oklab, var(--primary) 90%, transparent);
+  --button-primary-bg-active: color-mix(in oklab, var(--primary) 80%, var(--foreground) 10%);
+  --button-primary-bg-disabled: var(--primary);
+
+  // Inverted (used on colored surfaces) and danger.
+  --button-inverted-color: var(--primary);
+  --button-inverted-bg: var(--background);
+  --button-inverted-bg-hover: var(--subtle);
+  --button-inverted-bg-active: var(--subtle);
+  --button-inverted-bg-disabled: var(--background);
+
+  --button-danger-color: var(--destructive-foreground);
+  --button-danger-bg: var(--destructive);
+  --button-danger-bg-hover: color-mix(in oklab, var(--destructive) 90%, transparent);
+  --button-danger-bg-active: color-mix(in oklab, var(--destructive) 80%, var(--foreground) 10%);
+  --button-danger-bg-disabled: var(--destructive);
+}
+
+.Button {
+  min-height: 36px;
+  padding: 6px 16px;
+  gap: 8px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  box-shadow: var(--shadow-xs);
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ring-soft);
+  }
+
+  &:active,
+  &.active,
+  .open > &.Dropdown-toggle {
+    box-shadow: var(--shadow-xs);
+  }
+}
+
+.Button--primary {
+  font-weight: 500;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+// Square icon buttons: Alpine `.btn-icon`.
+.Button--icon {
+  min-width: 36px;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+// Flat, link and text buttons: Alpine `.btn-ghost`.
+.Button--flat,
+.Button--link {
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.Button--flat {
+  --button-bg: transparent;
+  --button-color: var(--foreground);
+  --button-bg-hover: var(--subtle);
+  --button-bg-active: var(--subtle);
+}
+
+.Button--link {
+  --button-color: var(--muted-foreground);
+
+  &:hover,
+  &:focus-visible,
+  &.active {
+    --button-color: var(--foreground);
+  }
+}
+
+.Button--text {
+  box-shadow: none;
+  min-height: 0;
+}
+
+// Outline: Alpine `.btn-secondary`.
+.Button--outline {
+  --button-bg: var(--background);
+  --button-color: var(--foreground);
+  --button-bg-hover: var(--subtle);
+  border: 1px solid var(--border);
+}
+
+// Small buttons: Alpine `.btn-sm` (32px).
+.Button--compact,
+.Button--small {
+  min-height: 32px;
+  padding: 4px 12px;
+  gap: 6px;
+}

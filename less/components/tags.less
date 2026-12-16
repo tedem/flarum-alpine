@@ -1,0 +1,57 @@
+// Tags page: tiles become Alpine cards. The tag's color stays as a top
+// accent bar instead of filling the whole tile.
+
+.TagTile {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+  &::before {
+    content: "";
+    display: block;
+    height: 4px;
+    background: var(--tag-bg, var(--primary));
+  }
+
+  &,
+  a,
+  &.colored,
+  &.colored a {
+    color: var(--foreground);
+  }
+
+  &:hover {
+    border-color: color-mix(in oklab, var(--tag-bg, var(--primary)) 50%, var(--border));
+    box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.TagTile-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.TagTile-description,
+.TagTile-lastPostedDiscussion {
+  color: var(--muted-foreground);
+}
+
+.TagTile-lastPostedDiscussion {
+  border-top: 1px solid var(--border);
+}
+
+.TagTile-children a {
+  color: var(--muted-foreground);
+
+  &:hover {
+    color: var(--primary);
+  }
+}
+
+// Cloud of secondary tags under the tiles.
+.TagCloud .TagLabel {
+  margin: 0 4px 4px 0;
+}

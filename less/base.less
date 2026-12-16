@@ -1,0 +1,32 @@
+// Base styles shared by the forum and admin. Component styles live in
+// ./components, one file per area.
+
+body {
+  font-family: var(--font-sans);
+}
+
+// Flarum prints an inline `[data-theme^=dark] body { background: ... }` rule
+// to avoid a flash before the stylesheet loads. Its color comes from the
+// admin settings, so it is overridden here with a more specific selector.
+html[data-theme=light] body,
+html[data-theme=dark] body {
+  background: var(--body-bg);
+}
+
+:focus-visible {
+  outline-color: var(--ring);
+}
+
+@import "components/buttons.less";
+@import "components/forms.less";
+@import "components/header.less";
+@import "components/navigation.less";
+@import "components/discussion-list.less";
+@import "components/overlays.less";
+@import "components/posts.less";
+@import "components/composer.less";
+@import "components/user.less";
+@import "components/tags.less";
+@import "components/pages.less";
+@import "components/community.less";
+@import "components/mobile.less";

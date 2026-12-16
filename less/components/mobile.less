@@ -1,0 +1,44 @@
+// Phones: the page has no side gutter, so cards that would touch the screen
+// edges become full-width blocks with only top and bottom hairlines.
+
+@media @phone {
+  .DiscussionList,
+  .TagTile {
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .DiscussionListItem-content {
+    padding: 12px 16px;
+  }
+
+  .TagTiles {
+    gap: 0;
+  }
+
+  .TagTile + .TagTile {
+    border-top: 0;
+  }
+
+  // Posts keep their cards (the stream has a gutter) but tighter.
+  .PostStream-item > .CommentPost,
+  .PostListItem > .CommentPost {
+    padding: 16px;
+  }
+
+  // Composer covers the screen on phones: no card frame.
+  .Composer {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  // Drawer rows: Alpine menu rows.
+  .App-drawer .Header-controls > li > .Button,
+  .App-drawer .Header-controls .Dropdown-toggle.Button {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,290 @@
+tedem-alpine:
+  admin:
+    description: Flarum için modern bir tema, Alpine for MyBB'nin kardeşi.
+    license:
+      free_title: Alpine Free
+      pro_title: Alpine Pro etkin
+      none: Ücretsiz sürümü kullanıyorsunuz. Pro ayarlarını açmak için aşağıya bir Pro lisans anahtarı girin.
+      valid: "{domain} için lisanslı. Güncellemeler {date} tarihine kadar."
+      invalid: Bu lisans anahtarı geçerli değil. Tamamen kopyalandığından emin olun.
+      revoked: Bu lisans anahtarı iptal edildi. Satıcıyla iletişime geçin.
+      domain: "Bu anahtar {domain} için verildi, bu forumun alan adı için değil."
+      expired: "Bu anahtar {date} tarihine kadarki güncellemeleri kapsıyor; bu sürüm daha sonra yayımlandı. Bu sürümde Pro'yu kullanmak için yenileyin."
+      buy: Alpine Pro edinin
+    settings:
+      pro_hint: Bu ayarlar şimdi kaydedilir, Pro lisansı etkinleşince uygulanır.
+      license_label: Lisans anahtarı
+      license_help: Satın alma e-postanızdaki anahtarı yapıştırın. Kaydedince stil dosyası yeniden derlenir.
+      section_features: Özellikler
+      seo_enabled_label: Arama motoru ve sosyal medya etiketleri
+      seo_enabled_help: Open Graph, Twitter kartı ve yapısal veri etiketleri ile /sitemap.xml ve /robots.txt ekler (FoF Sitemap açıksa onlarınki kullanılır).
+      og_image_label: Paylaşım görseli adresi
+      og_image_help: Forum bağlantısı paylaşıldığında görünür. Boşsa logo kullanılır.
+      share_enabled_label: Tartışmalarda paylaşım butonları
+      mobile_tabbar_label: Telefonda alt sekme çubuğu
+      code_tools_label: Kod bloklarında kopyala butonu ve dil etiketi
+      related_discussions_label: Son gönderinin altında benzer konular
+      drafts_label: Gönderilmemiş yazıları tarayıcıda taslak olarak sakla
+      shortcuts_label: Klavye kısayolları (forumda ? tuşuna basın)
+      levels_label: Gönderi etkinliğine göre üye seviyeleri
+      levels_help: Gönderilerde ve profillerde gösterilir. Puan, gönderi ve başlatılan konu sayısının toplamıdır.
+      toc_label: Uzun ilk mesajlar için içindekiler tablosu
+      toc_help: İlk mesajın başlıklarından oluşturulur, konu sayfasının yan menüsünde gösterilir.
+      recent_replies_label: Konu listesinin altında son yanıtlar
+      recent_replies_help: Forumdaki en yeni gönderiler, ana sayfada ve etiket sayfalarında listenin altında gösterilir.
+      lightbox_label: Mesajlardaki görselleri tam ekran aç
+      section_pro_features: Topluluk özellikleri
+      best_answer_label: En iyi cevap
+      best_answer_help: "Tartışmayı başlatan kişi bir yanıtı en iyi cevap olarak işaretleyebilir; \"En iyi cevabı seç\" yetkisi olan gruplar da."
+      reactions_label: Mesajlarda emoji tepkileri
+      views_label: Görüntülenme sayılarını göster
+      views_help: Görüntülenmeler her sürümde sayılır; Pro'ya geçince sayılar hazır olur.
+      members_page_label: /members adresinde üye rehberi
+      members_page_help: Çekirdekteki "Kullanıcı listesini gör" yetkisi olan gruplara görünür.
+      widget_trending_label: Öne çıkan tartışmalar kartı
+      widget_tags_label: Popüler etiketler kartı
+      permission_best_answer: Her tartışmada en iyi cevabı seç
+      section_discussions: Tartışmalar
+      list_excerpt_label: Tartışma listesinde ilk mesajdan kısa bir özet göster
+      post_details_label: Mesajlarda yazar detaylarını göster (gruplar, mesaj sayısı, katılım tarihi, konu sahibi rozeti, mesaj numarası)
+      postbit_label: Mesaj düzeni
+      postbit_help: Dikey düzen, yazar kartını klasik forumlardaki gibi her mesajın yanında bir sütunda gösterir. Telefonlarda her zaman sade başlık kullanılır.
+      postbit_vertical: Dikey (yazar sütunu)
+      postbit_horizontal: Yatay (yazar başlıkta)
+      pattern_label: Başlık deseni
+      pattern_help: Kategori ve tartışma başlıklarının üzerine etiket renginde çizilir. Free sürüm noktalı deseni kullanır.
+      pattern_dots: Noktalar
+      pattern_grid: Izgara
+      pattern_diagonal: Çapraz çizgiler
+      pattern_waves: Dalgalar
+      pattern_circuit: Devre
+      pattern_none: Yok
+      section_navigation: Menü çubuğu
+      section_footer: Alt bilgi (footer)
+      section_legal: Çerezler ve yasal sayfalar
+      section_widgets: Kenar çubuğu
+      section_appearance: Görünüm
+      section_announcement: Duyuru çubuğu
+      section_community: Topluluk ve okuma
+      nav_links_label: Menü çubuğu bağlantıları
+      nav_links_help: "Her satıra bir bağlantı: Etiket | Adres | simge. Simge isteğe bağlı, fa-tags gibi bir Font Awesome adı. Boş bırakılırsa çubuk gizlenir."
+      footer_about_label: Hakkında metni
+      footer_about_help: Footer'da forum adının altında görünür. Boşsa forum açıklaması kullanılır.
+      footer_links_label: Kaynaklar bağlantıları
+      footer_links_help: "Her satıra bir bağlantı: Etiket | Adres. Footer'da ayrı bir sütun olarak görünür."
+      footer_stats_label: Footer'da istatistikleri ve en yeni üyeyi göster
+      cookie_enabled_label: Çerez onay kartını göster
+      cookie_enabled_help: "Ziyaretçiler \"Sadece gerekli\" ya da \"Tümünü kabul et\" seçer ve footer'dan değiştirebilir. type=\"text/plain\" ve data-alpine-consent=\"all\" ile eklediğiniz betikler (ör. Görünüm → Özel başlık içindeki analiz kodu) yalnızca \"Tümünü kabul et\" sonrası çalışır."
+      cookie_text_label: Kart metni
+      cookie_text_help: Boşsa hazır metin kullanılır.
+      legal_terms_label: Kullanım koşulları
+      legal_privacy_label: Gizlilik politikası
+      legal_cookies_label: Çerez politikası
+      legal_help: "Markdown. /legal/terms, /legal/privacy ve /legal/cookies adreslerinde görünür ve footer'da bağlantısı olur; boş sayfalar gizlenir. Bu hukuki tavsiye değildir: metinlerinizi kontrol ettirin."
+      widget_stats_label: Forum istatistikleri kartı
+      accent_label: Vurgu rengi
+      accent_help: Butonlarda, bağlantılarda ve vurgularda kullanılır.
+      accent_indigo: Çivit
+      accent_blue: Mavi
+      accent_sky: Gök mavisi
+      accent_teal: Camgöbeği
+      accent_emerald: Zümrüt
+      accent_violet: Menekşe
+      accent_rose: Gül
+      accent_orange: Turuncu
+      radius_label: Köşe yuvarlaklığı
+      radius_compact: Sıkı
+      radius_default: Varsayılan
+      radius_round: Yuvarlak
+      list_layout_label: Tartışma listesi düzeni
+      list_layout_list: Liste
+      list_layout_cards: Kartlar
+      hero_cta_label: Karşılama bandı butonu
+      hero_cta_help: Karşılama bandında bir eylem butonu. Adres de girilmeli.
+      hero_cta_url_label: Karşılama bandı buton adresi
+      hide_credit_label: Footer'daki "Altyapı" satırını gizle
+      announcement_enabled_label: Duyuru çubuğunu göster
+      announcement_text_label: Duyuru
+      announcement_text_help: Üyeler kapatabilir; metin değişince yeniden görünür.
+      announcement_link_label: Duyuru bağlantısı
+      announcement_style_label: Stil
+      style_primary: Vurgu
+      style_info: Bilgi
+      style_success: Başarı
+      style_warning: Uyarı
+      style_danger: Tehlike
+      widget_online_label: Çevrimiçi üyeler kartı
+      widget_top_label: En çok yazanlar kartı
+      widget_newest_label: En yeni üyeler kartı
+      hover_cards_label: Üzerine gelince profil kartı
+      hover_cards_help: Bir üyenin adının ya da avatarının üzerine gelince profil kartı açılır.
+      back_to_top_label: Yukarı çık butonu
+      reading_progress_label: Tartışmalarda okuma ilerleme çubuğu
+  forum:
+    user:
+      posts: gönderi
+      discussions: konu
+    nav_label: Site menüsü
+    hero:
+      join: Topluluğa katıl
+      popular: Popüler tartışmalar
+    footer:
+      members: Üye
+      discussions: Tartışma
+      posts: Gönderi
+      newest: En yeni üye
+      community: Topluluk
+      resources: Kaynaklar
+      legal: Yasal
+      all_discussions: Tüm tartışmalar
+      tags: Etiketler
+      settings: Ayarlar
+      cookie_settings: Çerez ayarları
+      powered_by: Altyapı
+      theme: tema
+    legal:
+      terms: Kullanım koşulları
+      privacy: Gizlilik politikası
+      cookies: Çerez politikası
+      missing: Bu sayfada henüz metin yok.
+    cookie:
+      title: Çerez kullanıyoruz
+      text: Oturumunuzu açık tutmak ve sitenin çalışması için gerekli çerezleri kullanıyoruz. İzin verirseniz analiz gibi isteğe bağlı çerezleri de kullanırız.
+      more: Daha fazla bilgi
+      necessary: Sadece gerekli
+      accept: Tümünü kabul et
+      current_necessary: "Şu anki tercihiniz: sadece gerekli çerezler."
+      current_all: "Şu anki tercihiniz: tüm çerezler."
+    announcement:
+      more: Devamını oku
+      dismiss: Duyuruyu kapat
+    tags:
+      title: Kategoriler
+      subtitle: Tartışmalarına göz atmak için bir kategori seçin ya da uygun yerde yeni bir konu açın.
+      categories: "{count, plural, one {# kategori} other {# kategori}}"
+      discussions: "{count, plural, one {# tartışma} other {# tartışma}}"
+      last_activity: "Son hareket {time}"
+      empty: Henüz tartışma yok
+      more: Diğer etiketler
+    related:
+      title: Benzer konular
+      replies: "{count, plural, one {{formatted} yanıt} other {{formatted} yanıt}}"
+    drafts:
+      restored: Gönderilmemiş taslağınız geri yüklendi.
+      discard: Taslağı sil
+    blocks:
+      button: Blok ekle
+      placeholder: Metniniz
+      spoiler: Spoiler
+      note: Not
+      tip: İpucu
+      warning: Uyarı
+    shortcuts:
+      title: Klavye kısayolları
+      search: Ara
+      new: Konu başlat
+      move: Sonraki / önceki konu
+      home: Ana sayfaya git
+      tags: Etiketlere git
+      help: Bu listeyi göster
+    levels:
+      short: "Sv {level}"
+      progress: "Sonraki seviyeye {points} / {next} puan"
+      max: En yüksek seviyeye ulaşıldı
+      names:
+        1: Yeni gelen
+        2: Üye
+        3: Müdavim
+        4: Katkıcı
+        5: Aktif
+        6: Uzman
+        7: Kıdemli
+        8: Usta
+        9: Efsane
+        10: Zirve
+    toc:
+      title: İçindekiler
+    recent:
+      title: Son yanıtlar
+      live: Canlı
+      started: başlattı
+      replied: yanıtladı
+      deleted: Silinmiş kullanıcı
+    list_end:
+      title: Hepsini gördünüz
+      text: "{count, plural, one {Buradaki tek konu bu.} other {{formatted} konunun hepsi bu kadar.}} Sormak ya da paylaşmak istediğiniz bir şey var mı?"
+      tags: Etiketlere göz at
+      start: Konu başlat
+    discussion:
+      started: "{time} başlatıldı"
+      replies: "{count, plural, one {{formatted} yanıt} other {{formatted} yanıt}}"
+      reading_time: "{count} dk okuma"
+      views: "{count, plural, one {{formatted} görüntülenme} other {{formatted} görüntülenme}}"
+      last_reply: "Son yanıt {time}"
+    post:
+      op: Konu sahibi
+      preview: Önizleme
+      stat_posts: Mesaj
+      stat_joined: Katılım
+      posts: "{count, plural, one {{formatted} mesaj} other {{formatted} mesaj}}"
+      joined: "Katılım {date}"
+    code:
+      copy: Kopyala
+      copied: Kopyalandı
+    lightbox:
+      close: Kapat
+    share:
+      title: Paylaş
+      copy: Bağlantıyı kopyala
+      copied: Bağlantı kopyalandı.
+    back_to_top: Başa dön
+    tabbar:
+      label: Hızlı gezinme
+      home: Ana sayfa
+      tags: Etiketler
+      new: Yeni tartışma
+      notifications: Bildirimler
+      profile: Profil
+      login: Giriş yap
+    best_answer:
+      title: En iyi cevap
+      solved: Çözüldü
+      mark: En iyi cevap
+      remove: En iyi cevabı kaldır
+      jump: Cevaba git
+    reactions:
+      add: Tepki ekle
+      people: "{count, plural, one {# tepki} other {# tepki}}"
+      like: Beğen
+      love: Sevdim
+      haha: Komik
+      wow: Şaşırtıcı
+      sad: Üzücü
+      party: Kutla
+    members:
+      title: Üyeler
+      subtitle: Bu topluluğa katılan herkes.
+      count: "{count, plural, one {{formatted} üye} other {{formatted} üye}}"
+      search: Üye ara
+      sort: Üyeleri sırala
+      sort_posts: En çok mesaj
+      sort_discussions: En çok tartışma
+      sort_newest: En yeni
+      sort_oldest: En eski
+      sort_name: Ad
+      all: Herkes
+      none: Üye bulunamadı.
+      unavailable: Üye listesi kullanılamıyor.
+      online: Çevrimiçi
+      posts: Mesaj
+      discussions: Tartışma
+      more: Daha fazla yükle
+    widgets:
+      trending: Bu hafta öne çıkanlar
+      trending_meta: "{count, plural, one {# yeni yanıt} other {# yeni yanıt}}"
+      tags: Popüler etiketler
+      stats: Forum istatistikleri
+      online: Şu an çevrimiçi
+      nobody_online: Şu an başka kimse çevrimiçi değil.
+      top: En çok yazanlar
+      newest: En yeni üyeler

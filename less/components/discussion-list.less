@@ -1,0 +1,440 @@
+// Discussion list, ported from the MyBB theme's thread list:
+// a bordered card with hairline-separated rows (`.card` + `.thread-row`).
+
+.DiscussionList {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+
+.DiscussionList-discussions {
+  margin: 0;
+
+  > li + li {
+    border-top: 1px solid var(--border);
+  }
+}
+
+.DiscussionListItem {
+  transition: background-color 0.15s;
+
+  &:hover {
+    background: color-mix(in oklab, var(--subtle) 40%, transparent);
+  }
+}
+
+.DiscussionListItem-content {
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+}
+
+// Avatar: Alpine `.thread-row__avatar` (40px, ringed).
+.DiscussionListItem-author .Avatar {
+  --size: 40px;
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  line-height: 40px;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.DiscussionListItem-badges {
+  top: -10px;
+  left: -6px;
+}
+
+// Title: Alpine `.thread-row__title`.
+.DiscussionListItem-title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.375;
+  color: var(--foreground);
+  transition: color 0.15s;
+
+  .DiscussionListItem-main:hover & {
+    color: var(--primary);
+  }
+
+  .DiscussionListItem--unread & {
+    font-weight: 600;
+  }
+}
+
+// Meta line: Alpine `.thread-row__meta`.
+.DiscussionListItem-info {
+  font-size: 12px;
+  color: var(--muted-foreground);
+
+  .username {
+    color: var(--foreground);
+    font-weight: 500;
+  }
+}
+
+// Reply count: Alpine `.thread-row__stat`.
+.DiscussionListItem-stats {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+
+.DiscussionList-loadMore {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+
+  &:empty {
+    display: none;
+  }
+}
+
+// Toolbar above the list.
+.IndexPage-toolbar {
+  margin-bottom: 12px;
+}
+
+// Core pulls rows 15px past the list on each side (margin: 0 -15px), which
+// the rounded card clips: the reply pill and the ••• menu got cut off.
+.DiscussionList .DiscussionListItem {
+  margin: 0;
+  padding: 0;
+
+  // The ••• menu sits in its own slot at the right, vertically centered,
+  // instead of on top of the reply count and avatars.
+  .DiscussionListItem-controls {
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+  }
+}
+
+@media @tablet-up {
+  .DiscussionList .DiscussionListItem-stats {
+    padding-right: 40px;
+  }
+}
+
+// The card no longer clips its rows, so a row's menu can open past the
+// bottom edge; the first and last rows keep the rounded corners instead.
+.DiscussionList {
+  overflow: visible;
+}
+
+// (Only in the list layout: in the cards layout every row is its own card.)
+body:not(.alpine-list-cards) {
+  .DiscussionList-discussions > li:first-child .DiscussionListItem {
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+
+  .DiscussionList-discussions > li:last-child .DiscussionListItem {
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  }
+
+  .DiscussionList:has(.AlpineListEnd),
+  .DiscussionList:has(.DiscussionList-loadMore:not(:empty)) {
+    .DiscussionList-discussions > li:last-child .DiscussionListItem {
+      border-radius: 0;
+    }
+  }
+
+  // A list of one row: rounded all round.
+  .DiscussionList-discussions > li:only-child .DiscussionListItem {
+    border-radius: var(--radius-xl);
+  }
+
+  .AlpineListEnd {
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  }
+}
+
+// The open menu stays above the rows below it.
+.DiscussionListItem:has(.Dropdown.open) {
+  z-index: 5;
+}
+
+@media @tablet-up {
+  .DiscussionListItem-stats {
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    width: auto;
+    min-width: 96px;
+    padding-right: 18px;
+  }
+}
+
+// Starter and last replier, overlapping.
+.AlpinePeople {
+  display: inline-flex;
+  align-items: center;
+
+  .Avatar.AlpinePeople-avatar {
+    --size: 24px;
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+    line-height: 24px;
+    box-shadow: 0 0 0 2px var(--card);
+
+    & + .AlpinePeople-avatar {
+      margin-left: -8px;
+    }
+  }
+
+  @media @phone {
+    display: none;
+  }
+}
+
+// --- End of the list. ----------------------------------------------------
+.AlpineListEnd {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 16px;
+  padding: 20px 20px;
+  border-top: 1px solid var(--border);
+  background:
+    radial-gradient(28rem 8rem at 0% 100%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 70%),
+    color-mix(in oklab, var(--subtle) 45%, transparent);
+}
+
+.AlpineListEnd-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--color-primary-400), var(--color-primary-600));
+  font-size: 18px;
+  color: #fff;
+  box-shadow: 0 10px 20px -12px var(--color-primary-500);
+}
+
+.AlpineListEnd-text {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: 2px;
+
+  strong {
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--foreground);
+  }
+
+  span {
+    font-size: 13px;
+    color: var(--muted-foreground);
+  }
+}
+
+.AlpineListEnd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  .Button:hover {
+    text-decoration: none;
+  }
+}
+
+// --- Latest replies, below the list. --------------------------------------
+.AlpineRecent {
+  margin-top: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
+}
+
+.AlpineRecent-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--subtle) 50%, transparent);
+}
+
+.AlpineRecent-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--foreground);
+
+  .icon {
+    color: var(--color-warning-500);
+  }
+}
+
+.AlpineRecent-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-success-600);
+}
+
+.AlpineRecent-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-success-500);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: inherit;
+    animation: alpine-pulse 1.8s ease-out infinite;
+  }
+}
+
+@keyframes alpine-pulse {
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .AlpineRecent-dot::after {
+    animation: none;
+  }
+}
+
+.AlpineRecent-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li + li {
+    border-top: 1px solid var(--border);
+  }
+}
+
+.AlpineRecent-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  color: inherit;
+  transition: background-color 0.15s;
+
+  &:hover {
+    background: color-mix(in oklab, var(--subtle) 40%, transparent);
+    text-decoration: none;
+
+    .AlpineRecent-discussion {
+      color: var(--primary);
+    }
+  }
+}
+
+.Avatar.AlpineRecent-avatar {
+  --size: 32px;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+  line-height: 32px;
+}
+
+.AlpineRecent-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.AlpineRecent-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 5px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+
+  strong {
+    font-weight: 600;
+    color: var(--foreground);
+  }
+}
+
+.AlpineRecent-discussion {
+  overflow: hidden;
+  max-width: 100%;
+  font-weight: 600;
+  color: var(--foreground);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: color 0.15s;
+}
+
+.AlpineRecent-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+.AlpineRecent-time {
+  flex: none;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+
+  @media @phone {
+    display: none;
+  }
+}
+
+.AlpineRecent-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+
+  span {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--secondary);
+    animation: alpine-shimmer 1.2s ease-in-out infinite alternate;
+  }
+
+  span:first-child {
+    width: 40%;
+  }
+
+  span:last-child {
+    width: 75%;
+  }
+}
+
+@keyframes alpine-shimmer {
+  to {
+    opacity: 0.45;
+  }
+}

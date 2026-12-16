@@ -1,0 +1,93 @@
+// Dropdown menus and modals: Alpine popovers and cards.
+
+.Dropdown-menu {
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--popover);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+  > li > a,
+  > li > button,
+  > li > span {
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    padding: 6px 12px;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--subtle);
+    }
+  }
+
+  .Dropdown-separator {
+    margin: 4px -4px;
+    background: var(--border);
+  }
+}
+
+.Modal-content {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.Modal-header {
+  background: color-mix(in oklab, var(--subtle) 50%, transparent);
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+
+.Modal-footer {
+  background: transparent;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}
+
+// Header lists (notifications, flags): Alpine popover with menu rows.
+.HeaderList {
+  &-header,
+  &-footer {
+    border-color: var(--border);
+  }
+
+  &-header h4 {
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+.HeaderListGroup {
+  border-top-color: var(--border);
+
+  &-header {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted-foreground);
+  }
+}
+
+.HeaderListItem {
+  margin: 2px 4px;
+  border-radius: var(--radius-sm);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--subtle);
+  }
+
+  &.unread {
+    background: color-mix(in oklab, var(--primary) 8%, transparent);
+  }
+
+  &-excerpt,
+  &-time {
+    color: var(--muted-foreground);
+  }
+}

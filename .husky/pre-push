@@ -1,0 +1,3 @@
+# Checks that must pass before code leaves this machine: Rector and Pint in dry-run mode, and the TypeScript type check.
+# Skip once with `git push --no-verify`.
+composer check

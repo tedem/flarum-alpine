@@ -221,7 +221,7 @@ composer check         # Rector, Pint and the TypeScript check, without changing
 
 `License\Edition` says which edition a forum runs (`isPro()`). Pro is enforced on the server: Pro settings and features are left out of the forum payload (`Api\ForumFields`), and Pro endpoints refuse Free forums. To make a feature Pro, add it to the Pro list in `ForumFields`, check `Edition::isPro()` in its endpoint, and gate the frontend with `has('feature')`.
 
-A license key is a JSON payload (id, product, tier, domain, name, issued, updates) signed with Ed25519, so the forum checks it with the public key in `License\License` and never contacts a server. Keys for this extension carry `"product": "flarum"`; Alpine for MyBB keys unlock nothing here. A key works on its domain, its subdomains and development hosts, for every version released (`Edition::RELEASED`) before its updates end. Set `Edition::RELEASED` to the release date with each release.
+A license key is a JSON payload (id, product, tier, domain, name, issued, updates) signed with Ed25519, so the forum checks it with the public key in `License\License` and never contacts a server. This extension has its own key pair, apart from Alpine for MyBB's: Alpine for MyBB 3.0.0 does not read `product`, so a key signed with its pair would unlock it too. Keys for this extension also carry `"product": "flarum"`. A key works on its domain, its subdomains and development hosts, for every version released (`Edition::RELEASED`) before its updates end. Set `Edition::RELEASED` to the release date with each release.
 
 `bin/alpine-license.php` makes and checks keys on the seller's computer; it is left out of release archives:
 

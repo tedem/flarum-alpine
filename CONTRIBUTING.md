@@ -223,6 +223,15 @@ composer check         # Rector, Pint and the TypeScript check, without changing
 
 A license key is a JSON payload (id, product, tier, domain, name, issued, updates) signed with Ed25519, so the forum checks it with the public key in `License\License` and never contacts a server. Keys for this extension carry `"product": "flarum"`; Alpine for MyBB keys unlock nothing here. A key works on its domain, its subdomains and development hosts, for every version released (`Edition::RELEASED`) before its updates end. Set `Edition::RELEASED` to the release date with each release.
 
+`bin/alpine-license.php` makes and checks keys on the seller's computer; it is left out of release archives:
+
+| Command | What it does |
+| --- | --- |
+| `php bin/alpine-license.php keypair` | Makes the key pair once: saves the secret key in `~/.alpine-license/flarum-secret.key` and writes the public key into `License\License` |
+| `php bin/alpine-license.php issue --domain=example.com --name="Buyer" --updates=365` | Prints a Pro key for the domain, with that many days of updates |
+| `php bin/alpine-license.php verify KEY` | Prints what a key contains, if it is valid |
+| `php bin/alpine-license.php revoke ID\|KEY` | Adds a key to `src/License/revoked.php` |
+
 When a key turns up where it should not (shared, nulled, refunded or charged back), add its id to `src/License/revoked.php`; the list ships with each release. Keep that file in the commit of the release.
 
 Never commit or share the secret key, and never test with it: test Pro with a throwaway key pair and put the real public key back before committing.

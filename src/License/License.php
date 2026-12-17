@@ -17,12 +17,12 @@ use JsonException;
 use SodiumException;
 
 /**
- * Alpine Pro license keys: a payload signed with the seller's Ed25519 key,
- * the same seller key as Alpine for MyBB. A key is
- * "ALPINE-" + base64url(payload JSON) + "." + base64url(signature).
+ * Alpine Pro license keys: a payload signed with the seller's Ed25519 key. A
+ * key is "ALPINE-" + base64url(payload JSON) + "." + base64url(signature).
  *
- * Only keys whose payload says "product": "flarum" unlock this theme, so a
- * MyBB key does not work here. The forum never contacts a server.
+ * The key pair is this extension's own (bin/alpine-license.php), apart from
+ * Alpine for MyBB's, so a key for one product unlocks nothing in the other.
+ * Keys also say "product": "flarum". The forum never contacts a server.
  */
 final class License
 {
@@ -32,8 +32,8 @@ final class License
 
     public const array TIERS = ['pro'];
 
-    /** The seller's public key (base64), shared with Alpine for MyBB. */
-    public const string PUBLIC_KEY = 'OD2Nce6dzN7dwBNXenxt0Uk+3qJ59QPUlRaY8G55ZTs=';
+    /** The seller's public key (base64), written by `bin/alpine-license.php keypair`. */
+    public const string PUBLIC_KEY = 'wwu3ouLFaHyQLUuzQ9KyJxgcyrSF3gXTMJK+nrPbjeo=';
 
     private const array DEV_HOSTS = ['localhost', '127.0.0.1', '::1'];
 

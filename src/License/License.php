@@ -37,7 +37,8 @@ final class License
 
     private const array DEV_HOSTS = ['localhost', '127.0.0.1', '::1'];
 
-    private const array DEV_SUFFIXES = ['.test', '.local', '.localhost', '.invalid', '.example'];
+    /** Reserved names that never reach the public internet; `.local` is left out, as intranet forums run on it. */
+    private const array DEV_SUFFIXES = ['.test', '.localhost', '.invalid', '.example'];
 
     /**
      * The payload of a key with a valid signature for this product, or null.

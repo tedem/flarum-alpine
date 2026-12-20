@@ -1,6 +1,6 @@
 # Alpine for Flarum
 
-![Alpine for Flarum: a modern theme for Flarum 2 in light and dark mode, on desktop and phone](.github/assets/banner.jpg)
+![Alpine for Flarum: the same Flarum, a forum people want to stay in, shown on desktop and phone](.github/assets/banner.jpg)
 
 A modern, all-in-one theme for Flarum 2: every page redesigned, light and dark mode, a phone-friendly layout and built-in community features. It is the sibling of [Alpine for MyBB](https://tedem.dev).
 
@@ -10,20 +10,45 @@ A modern, all-in-one theme for Flarum 2: every page redesigned, light and dark m
 - **PHP Version:** 8.3 or newer, with the `sodium` extension
 - **Languages:** English and Turkish.
 
+## Why Alpine
+
+Flarum is fast and simple, and a new forum looks like every other one. Alpine keeps the first part and changes the second:
+
+- **Answers get found.** The best answer appears right under the question, and solved discussions are marked in every list (Pro).
+- **Members take part.** Reactions, levels and profile cards give quiet readers an easy first step and regulars some recognition (Pro).
+- **Posts are easier to read.** An author column, callout blocks, code copying and related discussions come with every edition.
+- **Phones come first.** Home, tags and a new post sit in a bottom tab bar, and each page is laid out for a small screen.
+- **Your data stays yours.** No tracking and no license server; a Pro key is checked on your own server. Disable Alpine and you are back to standard Flarum.
+
+## Before and after
+
+The same forum, the same posts, the same moment. Only the theme is different.
+
+<table>
+  <tr>
+    <td align="center" valign="top"><img src=".github/assets/screenshots/home-flarum.jpg" alt="The home page in standard Flarum: a plain list of discussions"><br><sub>Flarum</sub></td>
+    <td align="center" valign="top"><img src=".github/assets/screenshots/home-pro.jpg" alt="The home page with Alpine: a hero, discussion cards with excerpts, reply and view counts"><br><sub>Alpine Pro</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src=".github/assets/screenshots/thread-flarum.jpg" alt="A discussion in standard Flarum: replies in one plain column"><br><sub>Flarum</sub></td>
+    <td align="center" valign="top"><img src=".github/assets/screenshots/thread-pro.jpg" alt="A discussion with Alpine: the author beside each post and the best answer under the question"><br><sub>Alpine Pro</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src=".github/assets/screenshots/tags-flarum.jpg" alt="The tags page in standard Flarum: solid blocks of color"><br><sub>Flarum</sub></td>
+    <td align="center" valign="top"><img src=".github/assets/screenshots/tags-free.jpg" alt="The tags page with Alpine: a card for each tag with its icon and latest discussion"><br><sub>Alpine Free</sub></td>
+  </tr>
+</table>
+
 ## Screenshots
 
 <table>
   <tr>
-    <td align="center" valign="top"><img src=".github/assets/screenshots/index.jpg" alt="The discussion list in light mode, with tags, statistics and trending discussions"><br><sub>Discussion list</sub></td>
-    <td align="center" valign="top"><img src=".github/assets/screenshots/index-dark.jpg" alt="The discussion list in dark mode"><br><sub>Dark mode</sub></td>
+    <td align="center" valign="top"><img src=".github/assets/screenshots/home-free.jpg" alt="The home page in the free edition"><br><sub>Home page, Free</sub></td>
+    <td align="center" valign="top"><img src=".github/assets/screenshots/home-dark.jpg" alt="The home page of Alpine Pro in dark mode, with discussion cards"><br><sub>Dark mode, Pro</sub></td>
   </tr>
   <tr>
-    <td align="center" valign="top"><img src=".github/assets/screenshots/discussion.jpg" alt="A discussion with the author beside each post, a note block, a code block and the table of contents"><br><sub>Discussion</sub></td>
-    <td align="center" valign="top"><img src=".github/assets/screenshots/tags.jpg" alt="The tags page with a card for each tag"><br><sub>Tags</sub></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><img src=".github/assets/screenshots/profile.jpg" alt="A member profile in dark mode, with the level and progress bar"><br><sub>Member profile</sub></td>
-    <td align="center" valign="top"><img src=".github/assets/screenshots/mobile-dark.jpg" alt="The discussion list on a phone in dark mode, with the bottom navigation bar" width="220"><br><sub>Phone</sub></td>
+    <td align="center" valign="top"><img src=".github/assets/screenshots/guide.jpg" alt="A long post with tip and warning blocks, reactions and a table of contents"><br><sub>A long post, Pro</sub></td>
+    <td align="center" valign="top"><img src=".github/assets/screenshots/phone-dark.jpg" alt="The discussion list on a phone in dark mode, with the bottom tab bar" width="220"><br><sub>Phone, Free</sub></td>
   </tr>
 </table>
 
@@ -66,6 +91,10 @@ composer update tedem/flarum-alpine
 php flarum migrate
 php flarum cache:clear
 ```
+
+Alpine is in active development: fixes, new features and compatibility with new Flarum versions arrive as normal Composer updates. Every change is in the [changelog](CHANGELOG.md), and ideas are welcome on [Discord](https://discord.gg/mqz69yKKhY).
+
+A Pro key includes updates for a period, usually one year. After that, the versions you received keep working with Pro; renew only if you want newer ones.
 
 ## Uninstalling
 

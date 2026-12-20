@@ -11,6 +11,7 @@
 /js/dist/** linguist-generated -diff
 /.github export-ignore
 /bin export-ignore
+/marketing export-ignore
 /js/src export-ignore
 /js/*.json export-ignore
 /js/*.ts export-ignore

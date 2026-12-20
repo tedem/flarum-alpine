@@ -23,6 +23,12 @@
       }
     }
 
+    // Core drops the right padding where the menu is a row (the tags page and
+    // tablets), which cuts the highlight off at the text.
+    &.dropdown-menu > li > a {
+      padding-right: 12px;
+    }
+
     > li.active > a {
       background: var(--subtle);
       color: var(--foreground);

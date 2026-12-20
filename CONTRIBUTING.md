@@ -166,6 +166,7 @@ js/          Frontend: TypeScript source (`src/`) and the build Flarum loads (`d
   src/admin/   Admin settings and the license card
 less/        Styles: tokens, accents and one file per component (`spacing.less` loads last)
 locale/      English and Turkish translations
+marketing/   Website, pictures and launch copy, left out of the package
 migrations/  Database changes: reactions table, best answer and view columns
 src/         PHP: API endpoints and fields, license check, SEO, legal pages, BBCode blocks
 views/       Blade templates that replace Flarum's own

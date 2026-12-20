@@ -2,7 +2,7 @@
 // pages that cards.mjs photographs. No dependencies: node marketing/src/build.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { links, price, t } from './content.mjs';
+import { links, price, site, t } from './content.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -27,7 +27,8 @@ a{color:var(--link)}:focus-visible{outline:3px solid var(--sun);outline-offset:3
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .ed{display:inline-block;padding:2px 10px;border-radius:99px;font-size:14px;font-weight:600;border:1px solid var(--line);color:var(--soft)}.ed.p{background:var(--sun);border-color:var(--sun);color:#2b1a00}
 header{position:sticky;top:0;z-index:9;background:var(--field);color:#fff;padding:0 max(5vw,16px)}
-header .w{display:flex;align-items:center;gap:26px;height:64px}header a{color:inherit;text-decoration:none;font-weight:500}header .logo{display:flex;gap:10px;align-items:center;font-weight:700;font-size:19px;margin-right:auto}header .logo img{width:32px;border-radius:8px;box-shadow:0 0 0 1px #fff5}header a:hover{text-decoration:underline}
+header .w{display:flex;align-items:center;gap:26px;height:64px}header a{color:inherit;text-decoration:none;font-weight:500}header .logo{display:flex;gap:10px;align-items:center;font-weight:700;font-size:19px}header .logo img{width:32px;border-radius:8px;box-shadow:0 0 0 1px #fff5}header a:hover{text-decoration:underline}
+header .plat{display:flex;gap:2px;margin-right:auto;padding:3px;border-radius:10px;background:#0003;font-size:15px}header .plat a{padding:4px 11px;border-radius:7px}header .plat [aria-current]{background:#fff;color:#2b1fb0}
 header .lang{border:1px solid #fff8;border-radius:8px;padding:6px 12px}
 .hero{background:var(--field);color:#fff;position:relative;padding:clamp(32px,5vw,64px) max(5vw,16px) 0}
 .hero .top{display:grid;grid-template-columns:1.15fr 1fr;gap:20px 56px;align-items:end;position:relative;z-index:1}.hero p.lead{font-size:19px;line-height:1.55}.hero .btn{background:#fff;color:#2b1fb0}.hero .btn.alt{background:transparent;color:#fff}
@@ -54,7 +55,7 @@ details{border-bottom:1px solid var(--line);padding:6px 0}details:first-of-type{
 .end{background:var(--field);color:#fff;position:relative;text-align:center;padding-bottom:clamp(150px,20vw,260px)}.end .w{position:relative;z-index:1}.end p{margin-top:14px;font-size:19px}.end .row{justify-content:center}.end .btn{background:#fff;color:#2b1fb0}.end .btn.alt{background:none;color:#fff}
 footer{background:var(--deep);color:#d6d3ff;padding:28px max(5vw,16px) 36px;font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:10px 24px}footer a{color:#fff}footer p{margin-right:auto}
 @media(max-width:860px){header .nav{display:none}.hero .top,.gain,.gain:nth-child(odd),.phone .w,.color .w,.pulse .w,.two,.eds{grid-template-columns:minmax(0,1fr)}.gain:nth-child(odd) .t{order:0}.upd dl{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.upd dl{grid-template-columns:1fr}.cmp{aspect-ratio:4/5}.cmp img{object-position:24% top}.seg button{padding:0 12px}.phones img{border-width:4px;border-radius:18px 18px 0 0}}
+@media(max-width:560px){header .w{gap:12px}.upd dl{grid-template-columns:1fr}.cmp{aspect-ratio:4/5}.cmp img{object-position:24% top}.seg button{padding:0 12px}.phones img{border-width:4px;border-radius:18px 18px 0 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}`;
 
 const js = `{
@@ -72,6 +73,7 @@ $('.cp').addEventListener('click',async(e)=>{const b=e.currentTarget;try{await n
 const colors = { indigo: '#4f39f6', emerald: '#009966', orange: '#f54900', rose: '#ec003f', violet: '#7f22fe' };
 const img = (f, alt, w, h, extra = '') => `<img src="assets/${f}.jpg" alt="${esc(alt)}" width="${w}" height="${h}" ${extra}>`;
 const lazy = 'loading="lazy"';
+const address = (file) => site + (file === 'index.html' ? '' : file);
 
 function page(c) {
   return `<!DOCTYPE html>
@@ -81,12 +83,12 @@ function page(c) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${c.title}</title>
 <meta name="description" content="${esc(c.desc)}">
-<meta property="og:title" content="${esc(c.h1)}"><meta property="og:description" content="${esc(c.desc)}"><meta property="og:image" content="assets/og-${c.lang}.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" hreflang="${c.otherLang}" href="${c.other}"><link rel="icon" href="assets/logo.svg">
+<meta property="og:title" content="${esc(c.h1)}"><meta property="og:description" content="${esc(c.desc)}"><meta property="og:image" content="${site}assets/og-${c.lang}.jpg"><meta property="og:url" content="${address(c.file)}"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${address(c.file)}"><link rel="alternate" hreflang="${c.lang}" href="${address(c.file)}"><link rel="alternate" hreflang="${c.otherLang}" href="${address(c.other)}"><link rel="icon" href="assets/logo.svg">
 <style>${css}</style>
 </head>
 <body>
-<header><div class="w"><a class="logo" href="#top"><img src="assets/logo.svg" alt="" width="32" height="32">Alpine</a>${c.nav.map(([h, l]) => `<a class="nav" href="${h}">${l}</a>`).join('')}<a class="lang" href="${c.other}" lang="${c.otherLang}">${c.otherName}</a></div></header>
+<header><div class="w"><a class="logo" href="#top"><img src="assets/logo.svg" alt="" width="32" height="32">Alpine</a><div class="plat"><a href="../mybb/${c.file === 'index.html' ? '' : c.file}">MyBB</a><a href="#top" aria-current="page">Flarum</a></div>${c.nav.map(([h, l]) => `<a class="nav" href="${h}">${l}</a>`).join('')}<a class="lang" href="${c.other}" lang="${c.otherLang}">${c.otherName}</a></div></header>
 <main id="top">
 <section class="hero" id="compare"><div class="w"><div class="top"><h1>${c.h1}</h1><div><p class="lead">${c.lead}</p><div class="row"><a class="btn" href="#install">${c.get}</a><a class="btn alt" href="#editions">${c.nav[2][1]}</a></div></div></div>
 <div class="stage"><div class="tools"><div class="seg" role="group" aria-label="${c.nav[0][1]}">${Object.entries(c.pages).map(([k, l], i) => `<button type="button" data-page="${k}" aria-pressed="${!i}">${l}</button>`).join('')}</div><div class="seg" role="group" aria-label="${c.vs}"><button type="button" data-ed="free" aria-pressed="false">${c.free}</button><button type="button" data-ed="pro" aria-pressed="true">${c.proName}</button></div></div>

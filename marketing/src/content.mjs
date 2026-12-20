@@ -1,5 +1,8 @@
 // Every word on the landing page and the cards, in both languages.
 // Change a link or the price here, then run `node marketing/src/build.mjs`.
+// Where landing/ is served, with a slash at the end. The MyBB page is its neighbor, ../mybb/.
+export const site = 'https://tedem.dev/showcase/alpine/flarum/';
+
 export const links = {
   repo: 'https://github.com/tedem/flarum-alpine',
   changelog: 'https://github.com/tedem/flarum-alpine/blob/main/CHANGELOG.md',

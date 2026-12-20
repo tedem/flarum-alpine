@@ -2,27 +2,27 @@
 
 ## Commit messages
 
-Commits follow [Conventional Commits](https://www.conventionalcommits.org/). `commitlint.config.js` checks most of the rules below on every commit, with [`@tedem/commitlint-plugin-copyedit`](https://github.com/tedem/commitlint-plugin-copyedit): the form of the message, and these:
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/). [Limon](https://github.com/tedem/limon) checks most of the rules below on every commit, with commitlint and [`@tedem/commitlint-plugin-copyedit`](https://github.com/tedem/commitlint-plugin-copyedit), as `limon.config.js` sets them: the form of the message, and these:
 
 - **The type fits the files:** a `docs` commit changes only Markdown, the README images or comments, a `chore` neither the extension's code nor its tests, and so on, as [Choosing the type](#choosing-the-type) says. A commit that fails this is either the wrong type or two changes to split.
-- **The subject starts with a verb:** from `@tedem/commitlint-plugin-copyedit`'s list. A verb missing there is added in `commitlint.config.js` (`subject-starts-with-verb`, `add`) in the same commit.
-- **Names keep their spelling,** from that plugin's list and the project's own names in `commitlint.config.js`.
+- **The subject starts with a verb:** from `@tedem/commitlint-plugin-copyedit`'s list. A verb missing there is added in `limon.config.js` (`subject-starts-with-verb`, `add`) in the same commit.
+- **Names keep their spelling,** from that plugin's list and the project's own names in `limon.config.js`.
 - **Code is in backticks:** file names, commands, calls, static members, variables and flags.
 - **No commit hashes or "sync with", "upstream", "cherry-pick".**
 - **No articles** and **American English**, as below.
 
-Some rules stay with whoever writes the message: which of `feat`, `fix`, `refactor` and `perf` fits, whether `style` is formatting only, whether code commitlint does not spot (extenders, classes, settings, values) is in backticks, whether a body says something the diff cannot, and whether the rest of the subject reads well.
+Some rules stay with whoever writes the message: which of `feat`, `fix`, `refactor` and `perf` fits, whether `style` is formatting only, whether code Limon does not spot (extenders, classes, settings, values) is in backticks, whether a body says something the diff cannot, and whether the rest of the subject reads well.
 
 It reads the staged files. To check a message before staging, name the files of the commit:
 
 ```bash
-echo "fix: keep draft title after reload" | COMMIT_FILES="js/src/forum/community.tsx js/dist/forum.js" npx commitlint
+echo "fix: keep draft title after reload" | COMMIT_FILES="js/src/forum/community.tsx js/dist/forum.js" npx limon commit-msg
 ```
 
 To check a commit already made, such as a message rewritten in history, name the commit; its own files and diffs are read:
 
 ```bash
-git log -1 --format=%B 841c79f | COMMIT_REF=841c79f npx commitlint
+git log -1 --format=%B 841c79f | COMMIT_REF=841c79f npx limon commit-msg
 ```
 
 ```text
@@ -42,7 +42,7 @@ Optional-Footer: value
 - **Code in backticks:** anything written exactly as it is typed or read in code (``fix: read `basePath` for footer links``):
   - file names, extensions, folders and paths: `extend.php`, `.less`, `js/src/forum/community.tsx`
   - extenders and components: `Extend\Settings`, `CommentPost`, `DiscussionPage`
-  - package names: `@commitlint/cli`, `flarum/core`
+  - package names: `@tedem/limon`, `flarum/core`
   - commands and scripts: `composer check`, `npm run build`
   - functions, methods, classes and static members: `sideItems()`, `ForumFields`, `Edition::isPro`
   - variables, constants and settings: `$actor`, `RELEASED`, `tedem-alpine.postbit`
@@ -66,7 +66,7 @@ Only when they add something the header and the diff cannot say; never to repeat
 
 ### Types
 
-The [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification defines only `feat` and `fix`; the other types come from [`@commitlint/config-conventional`](https://github.com/conventional-changelog/commitlint/tree/master/%40commitlint/config-conventional), which this project extends, and before it from the [Angular commit guidelines](https://github.com/angular/angular/blob/main/contributing-docs/commit-message-guidelines.md). The table keeps their meaning; the notes under it say how it applies here.
+The [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification defines only `feat` and `fix`; the other types come from [`@commitlint/config-conventional`](https://github.com/conventional-changelog/commitlint/tree/master/%40commitlint/config-conventional), whose rules Limon's `strict` style builds on, and before it from the [Angular commit guidelines](https://github.com/angular/angular/blob/main/contributing-docs/commit-message-guidelines.md). The table keeps their meaning; the notes under it say how it applies here.
 
 | Type       | Use for                                                                                       |
 | ---------- | --------------------------------------------------------------------------------------------- |
@@ -93,7 +93,7 @@ The type follows what the change does, not which file it touches. Ask, in this o
 6. Is it a release, a dependency, or how the package is made? `build`, `ci`
 7. Nothing above, and neither the extension's code nor its tests change? `chore`
 
-The extension's code is everything a forum runs: `extend.php`, `src/`, `migrations/`, `views/`, `less/`, `locale/`, `assets/`, `js/src/` and the build in `js/dist/`. `src/License/Edition.php` holds the release date and `src/License/revoked.php` ships with each release, so `commitlint.config.js` counts both as release files ([Releases](#releases)): a `build` commit may change them.
+The extension's code is everything a forum runs: `extend.php`, `src/`, `migrations/`, `views/`, `less/`, `locale/`, `assets/`, `js/src/` and the build in `js/dist/`. `src/License/Edition.php` holds the release date and `src/License/revoked.php` ships with each release, so `limon.config.js` counts both as release files ([Releases](#releases)): a `build` commit may change them.
 
 #### `refactor` or `chore`
 
@@ -101,7 +101,7 @@ The extension's code is everything a forum runs: `extend.php`, `src/`, `migratio
 
 - removing code nobody runs any more (an old extender, a one-off migration step): `refactor`
 - renaming classes, components or files without changing what the extension does: `refactor`
-- updating the settings of a tool that only checks the code (`rector.php`, `pint.json`, `commitlint.config.js`, `.editorconfig`): `chore`
+- updating the settings of a tool that only checks the code (`rector.php`, `pint.json`, `limon.config.js`, `.editorconfig`): `chore`
 - `.gitignore`, editor settings and local scripts used only while working on the project: `chore`
 
 Removing something forums still use (a setting, a feature, a translation key their language packs rely on) changes behavior: that is `feat`, marked as a breaking change when a forum has to act on it.
@@ -187,8 +187,10 @@ To work on the extension inside a Flarum install, add this folder as a Composer 
 
 ## Git hooks
 
-- **commit-msg:** checks the message with commitlint.
-- **pre-commit:** runs Rector and Pint on staged PHP files; when TypeScript changes, checks its types, rebuilds `js/dist/` and stages it.
+[Limon](https://github.com/tedem/limon) runs them, from `limon.config.js`:
+
+- **commit-msg:** checks the message.
+- **pre-commit:** stops keys and `.env` files, conflict markers, files over 5 MB and a `package.json` without its lock file; runs Rector and Pint on staged PHP files; when TypeScript changes, checks its types, rebuilds `js/dist/` and stages it.
 - **pre-push:** runs `composer check`. Skip once with `git push --no-verify`.
 
 ## Building the frontend
@@ -247,7 +249,7 @@ The release commit changes only these files:
 - `src/License/revoked.php`, when keys were revoked
 - `src/License/Edition.php`: `RELEASED`
 
-`commitlint.config.js` counts these as release files, so `build` fits them.
+`limon.config.js` counts these as release files, so `build` fits them.
 
 Flarum and Composer read the version from the tag, so `composer.json` has none.
 

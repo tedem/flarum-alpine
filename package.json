@@ -9,14 +9,7 @@
     "build": "npm --prefix js run build",
     "dev": "npm --prefix js run dev",
     "typecheck": "npm --prefix js exec -- tsc --noEmit -p js",
-    "prepare": "husky"
-  },
-  "devDependencies": {
-    "@commitlint/cli": "^21.3.0",
-    "@commitlint/config-conventional": "^21.3.0",
-    "@tedem/commitlint-plugin-copyedit": "^0.2.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.7.0"
+    "prepare": "limon install"
   },
   "repository": {
     "type": "git",
@@ -33,5 +26,8 @@
   "bugs": {
     "url": "https://github.com/tedem/flarum-alpine/issues"
   },
-  "homepage": "https://github.com/tedem/flarum-alpine#readme"
+  "homepage": "https://github.com/tedem/flarum-alpine#readme",
+  "devDependencies": {
+    "@tedem/limon": "^0.3.0"
+  }
 }

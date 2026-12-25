@@ -23,7 +23,7 @@ use Flarum\Settings\SettingsRepositoryInterface;
 final class Edition
 {
     /** Release date of this version (UNIX time). A key unlocks versions released before its "updates" date. */
-    public const int RELEASED = 1797724800; // 2026-12-20
+    public const int RELEASED = 1798156800; // 2026-12-25
 
     private ?array $state = null;
 

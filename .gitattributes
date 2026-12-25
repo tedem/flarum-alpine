@@ -22,7 +22,7 @@
 /.npmrc export-ignore
 /pint.json export-ignore
 /rector.php export-ignore
-/limon.config.js export-ignore
+/solo.config.js export-ignore
 /package.json export-ignore
 /package-lock.json export-ignore
 /CONTRIBUTING.md export-ignore

@@ -9,7 +9,7 @@
     "build": "npm --prefix js run build",
     "dev": "npm --prefix js run dev",
     "typecheck": "npm --prefix js exec -- tsc --noEmit -p js",
-    "prepare": "limon install"
+    "prepare": "solo install"
   },
   "repository": {
     "type": "git",
@@ -28,6 +28,6 @@
   },
   "homepage": "https://github.com/tedem/flarum-alpine#readme",
   "devDependencies": {
-    "@tedem/limon": "^0.3.0"
+    "@tedem/solo": "^0.3.0"
   }
 }

@@ -22,7 +22,7 @@ export default [
   new Extend.Admin()
     // License.
     .setting(() => () => <LicenseCard />, 300)
-    .setting(() => ({ setting: 'tedem-alpine.license_key', type: 'text', label: t('license_label'), help: t('license_help'), placeholder: 'ALPINE-…' }), 290)
+    .setting(() => ({ setting: 'tedem-alpine.license_key', type: 'text', label: t('license_label'), help: t('license_help'), placeholder: 'ALPINE-...' }), 290)
 
     // Navigation.
     .setting(heading('navigation'), 280)
@@ -33,14 +33,14 @@ export default [
     .setting(() => ({ setting: 'tedem-alpine.footer_about', type: 'textarea', label: t('footer_about_label'), help: t('footer_about_help'), rows: 3 }), 250)
     .setting(() => ({ setting: 'tedem-alpine.footer_links', type: 'textarea', label: t('footer_links_label'), help: t('footer_links_help'), rows: 4 }), 245)
     .setting(() => ({ setting: 'tedem-alpine.footer_stats', type: 'boolean', label: t('footer_stats_label') }), 240)
-    .setting(() => ({ setting: 'tedem-alpine.social_facebook', type: 'url', label: 'Facebook', placeholder: 'https://facebook.com/…' }), 235)
-    .setting(() => ({ setting: 'tedem-alpine.social_x', type: 'url', label: 'X', placeholder: 'https://x.com/…' }), 234)
-    .setting(() => ({ setting: 'tedem-alpine.social_instagram', type: 'url', label: 'Instagram', placeholder: 'https://instagram.com/…' }), 233)
-    .setting(() => ({ setting: 'tedem-alpine.social_discord', type: 'url', label: 'Discord', placeholder: 'https://discord.gg/…' }), 232)
-    .setting(() => ({ setting: 'tedem-alpine.social_youtube', type: 'url', label: 'YouTube', placeholder: 'https://youtube.com/@…' }), 231)
-    .setting(() => ({ setting: 'tedem-alpine.social_github', type: 'url', label: 'GitHub', placeholder: 'https://github.com/…' }), 230)
-    .setting(() => ({ setting: 'tedem-alpine.social_linkedin', type: 'url', label: 'LinkedIn', placeholder: 'https://linkedin.com/…' }), 229)
-    .setting(() => ({ setting: 'tedem-alpine.social_tiktok', type: 'url', label: 'TikTok', placeholder: 'https://tiktok.com/@…' }), 228)
+    .setting(() => ({ setting: 'tedem-alpine.social_facebook', type: 'url', label: 'Facebook', placeholder: 'https://facebook.com/...' }), 235)
+    .setting(() => ({ setting: 'tedem-alpine.social_x', type: 'url', label: 'X', placeholder: 'https://x.com/...' }), 234)
+    .setting(() => ({ setting: 'tedem-alpine.social_instagram', type: 'url', label: 'Instagram', placeholder: 'https://instagram.com/...' }), 233)
+    .setting(() => ({ setting: 'tedem-alpine.social_discord', type: 'url', label: 'Discord', placeholder: 'https://discord.gg/...' }), 232)
+    .setting(() => ({ setting: 'tedem-alpine.social_youtube', type: 'url', label: 'YouTube', placeholder: 'https://youtube.com/@...' }), 231)
+    .setting(() => ({ setting: 'tedem-alpine.social_github', type: 'url', label: 'GitHub', placeholder: 'https://github.com/...' }), 230)
+    .setting(() => ({ setting: 'tedem-alpine.social_linkedin', type: 'url', label: 'LinkedIn', placeholder: 'https://linkedin.com/...' }), 229)
+    .setting(() => ({ setting: 'tedem-alpine.social_tiktok', type: 'url', label: 'TikTok', placeholder: 'https://tiktok.com/@...' }), 228)
 
     // Cookies and legal pages.
     .setting(heading('legal'), 220)
@@ -53,7 +53,7 @@ export default [
     // Features (free).
     .setting(heading('features'), 191)
     .setting(() => ({ setting: 'tedem-alpine.seo_enabled', type: 'boolean', label: t('seo_enabled_label'), help: t('seo_enabled_help') }), 190.9)
-    .setting(() => ({ setting: 'tedem-alpine.og_image', type: 'text', label: t('og_image_label'), help: t('og_image_help'), placeholder: 'https://…/share.png' }), 190.8)
+    .setting(() => ({ setting: 'tedem-alpine.og_image', type: 'text', label: t('og_image_label'), help: t('og_image_help'), placeholder: 'https://.../share.png' }), 190.8)
     .setting(() => ({ setting: 'tedem-alpine.share_enabled', type: 'boolean', label: t('share_enabled_label') }), 190.7)
     .setting(() => ({ setting: 'tedem-alpine.mobile_tabbar', type: 'boolean', label: t('mobile_tabbar_label') }), 190.6)
     .setting(() => ({ setting: 'tedem-alpine.code_tools', type: 'boolean', label: t('code_tools_label') }), 190.5)

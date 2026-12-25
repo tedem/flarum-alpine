@@ -74,13 +74,13 @@ tedem-alpine:
       footer_links_help: "Her satıra bir bağlantı: Etiket | Adres. Footer'da ayrı bir sütun olarak görünür."
       footer_stats_label: Footer'da istatistikleri ve en yeni üyeyi göster
       cookie_enabled_label: Çerez onay kartını göster
-      cookie_enabled_help: "Ziyaretçiler \"Sadece gerekli\" ya da \"Tümünü kabul et\" seçer ve footer'dan değiştirebilir. type=\"text/plain\" ve data-alpine-consent=\"all\" ile eklediğiniz betikler (ör. Görünüm → Özel başlık içindeki analiz kodu) yalnızca \"Tümünü kabul et\" sonrası çalışır."
+      cookie_enabled_help: "Ziyaretçiler \"Sadece gerekli\" ya da \"Tümünü kabul et\" seçer ve footer'dan değiştirebilir. type=\"text/plain\" ve data-alpine-consent=\"all\" ile eklediğiniz betikler (örneğin Görünüm → Özel başlık içindeki analiz kodu) yalnızca \"Tümünü kabul et\" sonrası çalışır."
       cookie_text_label: Kart metni
       cookie_text_help: Boşsa hazır metin kullanılır.
       legal_terms_label: Kullanım koşulları
       legal_privacy_label: Gizlilik politikası
       legal_cookies_label: Çerez politikası
-      legal_help: "Markdown. /legal/terms, /legal/privacy ve /legal/cookies adreslerinde görünür ve footer'da bağlantısı olur; boş sayfalar gizlenir. Bu hukuki tavsiye değildir: metinlerinizi kontrol ettirin."
+      legal_help: "Markdown. /legal/terms, /legal/privacy ve /legal/cookies adreslerinde görünür ve footer'da bağlantısı olur; boş sayfalar gizlenir. Bu hukuki tavsiye değildir: Metinlerinizi kontrol ettirin."
       widget_stats_label: Forum istatistikleri kartı
       accent_label: Vurgu rengi
       accent_help: Butonlarda, bağlantılarda ve vurgularda kullanılır.

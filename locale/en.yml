@@ -6,7 +6,7 @@ tedem-alpine:
       pro_title: Alpine Pro is active
       none: You are using the free edition. Enter a Pro license key below to unlock the Pro settings.
       valid: "Licensed for {domain}. Updates until {date}."
-      invalid: This license key is not valid. Check that it was copied in full.
+      invalid: This license key isn't valid. Check that it was copied in full.
       revoked: This license key has been revoked. Contact the seller.
       domain: "This key was issued for {domain}, not for this forum's domain."
       expired: "This key covers updates until {date}; this version was released after that. Renew to use Pro on this version."
@@ -17,7 +17,7 @@ tedem-alpine:
       license_help: Paste the key from your purchase email. Saving it rebuilds the stylesheet.
       section_features: Features
       seo_enabled_label: Search engine and social tags
-      seo_enabled_help: Adds Open Graph, Twitter card and structured data tags, plus /sitemap.xml and /robots.txt (unless FoF Sitemap is enabled).
+      seo_enabled_help: Adds Open Graph, Twitter card, and structured data tags, plus /sitemap.xml and /robots.txt (unless FoF Sitemap is enabled).
       og_image_label: Share image URL
       og_image_help: Shown when links to the forum are shared. Empty uses the logo.
       share_enabled_label: Share buttons on discussions
@@ -35,7 +35,7 @@ tedem-alpine:
       lightbox_label: Open post images full screen
       section_pro_features: Community features
       best_answer_label: Best answer
-      best_answer_help: "The person who started a discussion can mark a reply as the best answer; so can groups with the \"Select best answers\" permission."
+      best_answer_help: "The person who started a discussion can mark a reply as the best answer, and so can groups with the \"Select best answers\" permission."
       reactions_label: Emoji reactions on posts
       views_label: Show view counts
       views_help: Views are counted on every edition, so the numbers are there when you upgrade.
@@ -74,16 +74,16 @@ tedem-alpine:
       footer_links_help: "One link per line: Label | URL. Shown as a footer column."
       footer_stats_label: Show statistics and the newest member in the footer
       cookie_enabled_label: Show the cookie consent banner
-      cookie_enabled_help: "Visitors choose \"Only necessary\" or \"Accept all\" and can change it from the footer. Script tags you add with type=\"text/plain\" and data-alpine-consent=\"all\" (e.g. analytics in Appearance → Custom Header) run only after \"Accept all\"."
+      cookie_enabled_help: "Visitors choose \"Only necessary\" or \"Accept all\" and can change it from the footer. Script tags you add with type=\"text/plain\" and data-alpine-consent=\"all\" (for example, analytics in Appearance → Custom Header) run only after \"Accept all\"."
       cookie_text_label: Banner text
       cookie_text_help: Empty uses the built-in text.
       legal_terms_label: Terms of service
       legal_privacy_label: Privacy policy
       legal_cookies_label: Cookie policy
-      legal_help: "Markdown. Shown at /legal/terms, /legal/privacy and /legal/cookies and linked in the footer; empty pages are hidden. This is not legal advice: have your texts checked."
+      legal_help: "Markdown. Shown at /legal/terms, /legal/privacy, and /legal/cookies, and linked in the footer; empty pages are hidden. This isn't legal advice: Have your texts checked."
       widget_stats_label: Forum statistics card
       accent_label: Accent color
-      accent_help: Used for buttons, links and highlights.
+      accent_help: Used for buttons, links, and highlights.
       accent_indigo: Indigo
       accent_blue: Blue
       accent_sky: Sky
@@ -149,7 +149,7 @@ tedem-alpine:
       missing: This page has no text yet.
     cookie:
       title: We use cookies
-      text: We use necessary cookies to keep you signed in and the site working. With your consent we also use optional cookies, such as analytics.
+      text: We use necessary cookies to keep you signed in and the site working. With your consent, we also use optional cookies, such as analytics.
       more: Learn more
       necessary: Only necessary
       accept: Accept all
@@ -274,7 +274,7 @@ tedem-alpine:
       sort_name: Name
       all: Everyone
       none: No members found.
-      unavailable: The member list is not available.
+      unavailable: The member list isn't available.
       online: Online
       posts: Posts
       discussions: Discussions

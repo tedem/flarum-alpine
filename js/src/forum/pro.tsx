@@ -247,7 +247,7 @@ class ReactionBar extends Component<{ post: any }> {
                     </div>
                   ))
                 ) : (
-                  <span className="AlpineReactions-loading">…</span>
+                  <span className="AlpineReactions-loading">...</span>
                 )}
               </div>
             ) : null}

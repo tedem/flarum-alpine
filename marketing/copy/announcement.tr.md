@@ -4,9 +4,9 @@ _Önce `cards/tr/01-home.jpg`, ardından 02, 03 ve 04 eklenir._
 
 ---
 
-Flarum’u hızlı ve sade olduğu için seviyorum. Ama yeni kurulmuş iki Flarum forumunu yan yana koyun, hangisi hangisi anlamak zor. Üyelerin ilk istediği özelliklerin her biri de ayrı bir eklenti: bul, birbirine uydur, güncel tut.
+Flarum'u hızlı ve sade olduğu için seviyorum. Ama yeni kurulmuş iki Flarum forumunu yan yana koyun, hangisi hangisi anlamak zor. Üyelerin ilk istediği özelliklerin her biri de ayrı bir eklenti: Bul, birbirine uydur, güncel tut.
 
-**Alpine** buna verdiğim yanıt: Flarum 2’nin her sayfasını yeniden tasarlayan ve bu özellikleri tek bir tasarımla getiren bir tema. Tartışmalarınız, üyeleriniz ve ayarlarınız olduğu yerde kalır.
+**Alpine** buna verdiğim yanıt: Flarum 2'nin her sayfasını yeniden tasarlayan ve bu özellikleri tek bir tasarımla getiren bir tema. Tartışmalarınız, üyeleriniz ve ayarlarınız olduğu yerde kalır.
 
 ## Nereden nereye
 
@@ -21,7 +21,7 @@ Flarum’u hızlı ve sade olduğu için seviyorum. Ama yeni kurulmuş iki Flaru
 
 ## Free, temanın tamamı
 
-Deneme sürümü değil: açık ve koyu modda her sayfa, telefon düzeni, gezinme çubuğu ve altbilgi, yasal sayfalar ve çerez onayı, taslaklar, bilgi kutuları ve spoiler, benzer tartışmalar, kod kopyalama, görsel görüntüleyici, arama etiketleri ile site haritası ve klavye kısayolları. Türkçe ve İngilizce.
+Deneme sürümü değil: açık ve koyu modda her sayfa, telefon düzeni, gezinme çubuğu ve alt bilgi, yasal sayfalar ve çerez onayı, taslaklar, bilgi kutuları ve spoiler, benzer tartışmalar, kod kopyalama, görsel görüntüleyici, arama etiketleri ile site haritası ve klavye kısayolları. Türkçe ve İngilizce.
 
 ## Pro, topluluğunuzu ve markanızı ekler
 
@@ -38,9 +38,9 @@ composer require tedem/flarum-alpine
 php flarum cache:clear
 ```
 
-Yönetim panelinde Temalar altından **Alpine**’i etkinleştirin. Flarum 2.0+ ve `sodium` eklentili PHP 8.3+ gerekir.
+Yönetim panelinde **Temalar** altından **Alpine**'i etkinleştirin. Flarum 2.0+ ve `sodium` eklentili PHP 8.3+ gerekir.
 
-Alpine’in Free sürümü ücretsizdir ama açık kaynak değildir; lisans metni depodadır. Takip yoktur, Pro anahtarları kendi sunucunuzda kontrol edilir.
+Alpine'in Free sürümü ücretsizdir ama açık kaynak değildir; lisans metni depodadır. Takip yoktur, Pro anahtarları kendi sunucunuzda kontrol edilir.
 
 - Kod, sürüm notları ve lisans: https://github.com/tedem/flarum-alpine
 - Sorular ve fikirler: https://discord.gg/mqz69yKKhY

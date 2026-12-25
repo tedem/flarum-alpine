@@ -7,7 +7,7 @@ Posts stay under 280 characters with a link. Add https://github.com/tedem/flarum
 | English | Türkçe |
 | --- | --- |
 | The same Flarum. A forum people want to stay in. | Aynı Flarum. Üyelerin kalmak isteyeceği bir forum. |
-| Every page of Flarum 2, redesigned. | Flarum 2’nin her sayfası, yeniden tasarlandı. |
+| Every page of Flarum 2, redesigned. | Flarum 2'nin her sayfası, yeniden tasarlandı. |
 | Start free. Grow into Pro. | Ücretsiz başlayın. Pro ile büyüyün. |
 | Version 1.0 is the start. | 1.0 yalnızca başlangıç. |
 
@@ -17,13 +17,13 @@ Posts stay under 280 characters with a link. Add https://github.com/tedem/flarum
 
 > An all-in-one theme for Flarum 2: every page redesigned, light and dark, made for phones.
 
-> Flarum 2 için hepsi bir arada tema: her sayfa yeniden tasarlandı, açık ve koyu, telefona uygun.
+> Flarum 2 için hepsi bir arada tema: Her sayfa yeniden tasarlandı, açık ve koyu, telefona uygun.
 
 **Short description**
 
-> Alpine redesigns every page of Flarum 2 in light and dark mode, with a phone layout, drafts, callout blocks, related discussions, legal pages and cookie consent. Pro adds best answers, reactions, member levels, a members page and your accent color. Actively developed, with a public changelog. English and Turkish.
+> Alpine redesigns every page of Flarum 2 in light and dark mode, with a phone layout, drafts, callout blocks, related discussions, legal pages, and cookie consent. Pro adds best answers, reactions, member levels, a members page, and your accent color. Actively developed, with a public changelog. English and Turkish.
 
-> Alpine, Flarum 2’nin her sayfasını açık ve koyu modda yeniden tasarlar; telefon düzeni, taslaklar, bilgi kutuları, benzer tartışmalar, yasal sayfalar ve çerez onayı içindedir. Pro; en iyi cevabı, tepkileri, üye seviyelerini, üyeler sayfasını ve vurgu renginizi ekler. Aktif olarak geliştirilir, sürüm notları herkese açıktır. Türkçe ve İngilizce.
+> Alpine, Flarum 2'nin her sayfasını açık ve koyu modda yeniden tasarlar; telefon düzeni, taslaklar, bilgi kutuları, benzer tartışmalar, yasal sayfalar ve çerez onayı içindedir. Pro; en iyi cevabı, tepkileri, üye seviyelerini, üyeler sayfasını ve vurgu renginizi ekler. Aktif olarak geliştirilir, sürüm notları herkese açıktır. Türkçe ve İngilizce.
 
 ## A post for each card
 
@@ -41,7 +41,7 @@ A rhythm that works: 01 on launch day, then one card every two or three days. Se
 
 > Aynı forum, aynı gönderiler. Değişen yalnızca tema.
 >
-> Alpine, Flarum 2’nin her sayfasını açık ve koyu modda yeniden tasarlar. Temanın tamamı ücretsiz.
+> Alpine, Flarum 2'nin her sayfasını açık ve koyu modda yeniden tasarlar. Temanın tamamı ücretsiz.
 
 ### 02-thread
 
@@ -49,7 +49,7 @@ A rhythm that works: 01 on launch day, then one card every two or three days. Se
 
 > A discussion should read like a conversation, not a log.
 >
-> With Alpine for Flarum you see who is talking, and Pro puts the best answer under the question.
+> With Alpine for Flarum, you see who is talking, and Pro puts the best answer under the question.
 
 **Türkçe**
 
@@ -63,7 +63,7 @@ A rhythm that works: 01 on launch day, then one card every two or three days. Se
 
 > Open your forum on your phone and write a post with one thumb. Hard?
 >
-> Alpine puts home, tags and a new post in a bottom tab bar. Free.
+> Alpine puts home, tags, and a new post in a bottom tab bar. Free.
 
 **Türkçe**
 
@@ -77,13 +77,13 @@ A rhythm that works: 01 on launch day, then one card every two or three days. Se
 
 > Forty replies, one that works. Which one?
 >
-> In Alpine Pro the person who asked marks it, and it shows right under the question.
+> In Alpine Pro, the person who asked marks it, and it shows right under the question.
 
 **Türkçe**
 
 > Kırk yanıt, işe yarayan bir tane. Hangisi?
 >
-> Alpine Pro’da soruyu soran onu işaretler, cevap sorunun hemen altında görünür.
+> Alpine Pro'da soruyu soran onu işaretler, cevap sorunun hemen altında görünür.
 
 ### 05-react
 
@@ -97,7 +97,7 @@ A rhythm that works: 01 on launch day, then one card every two or three days. Se
 
 > Üyelerin çoğu okur, yazmaz. Bir kalp ilk adımdır.
 >
-> Tepkiler ve üye seviyeleri Alpine Pro’da.
+> Tepkiler ve üye seviyeleri Alpine Pro'da.
 
 ### 06-write
 
@@ -105,7 +105,7 @@ A rhythm that works: 01 on launch day, then one card every two or three days. Se
 
 > You closed the tab. Your reply is still there.
 >
-> Alpine keeps Flarum drafts in the browser for 7 days, and adds tip, warning and note blocks. Free.
+> Alpine keeps Flarum drafts in the browser for seven days, and adds tip, warning, and note blocks. Free.
 
 **Türkçe**
 
@@ -117,7 +117,7 @@ A rhythm that works: 01 on launch day, then one card every two or three days. Se
 
 **English**
 
-> Your brand color on every button, link and header, in light and dark.
+> Your brand color on every button, link, and header, in light and dark.
 >
 > Pick one of eight in Alpine Pro. No CSS.
 
@@ -125,7 +125,7 @@ A rhythm that works: 01 on launch day, then one card every two or three days. Se
 
 > Markanızın rengi her düğmede, bağlantıda ve başlıkta; açık ve koyu modda.
 >
-> Alpine Pro’da sekiz renkten birini seçin. CSS yok.
+> Alpine Pro'da sekiz renkten birini seçin. CSS yok.
 
 ### 08-dark
 
@@ -139,19 +139,19 @@ A rhythm that works: 01 on launch day, then one card every two or three days. Se
 
 > Gece okuyanlar size teşekkür edecek.
 >
-> Alpine’in her sayfasının kendi koyu renkleri var. Ücretsiz.
+> Alpine'in her sayfasının kendi koyu renkleri var. Ücretsiz.
 
 ### 09-tags
 
 **English**
 
-> “Where do I post this?” Tag cards answer it: a color, an icon, a description and the latest discussion.
+> "Where do I post this?" Tag cards answer it: a color, an icon, a description, and the latest discussion.
 >
 > Alpine for Flarum, free.
 
 **Türkçe**
 
-> “Bunu nereye yazacağım?” Etiket kartları yanıtlar: renk, simge, açıklama ve son tartışma.
+> "Bunu nereye yazacağım?" Etiket kartları yanıtlar: renk, simge, açıklama ve son tartışma.
 >
 > Flarum için Alpine, ücretsiz.
 
@@ -167,7 +167,7 @@ A rhythm that works: 01 on launch day, then one card every two or three days. Se
 
 > Ziyaretçi, forumun canlı olup olmadığına saniyeler içinde karar verir. Gösterin.
 >
-> Alpine’de istatistikler ve popüler etiketler ücretsiz; öne çıkanlar ve çevrimiçi üyeler Pro’da.
+> Alpine'de istatistikler ve popüler etiketler ücretsiz; öne çıkanlar ve çevrimiçi üyeler Pro'da.
 
 ### 11-editions
 
@@ -175,7 +175,7 @@ A rhythm that works: 01 on launch day, then one card every two or three days. Se
 
 > Free is the whole theme, not a trial.
 >
-> Pro adds best answers, reactions, levels and your colors. Start free, add Pro when your community grows.
+> Pro adds best answers, reactions, levels, and your colors. Start free, add Pro when your community grows.
 
 **Türkçe**
 

@@ -19,7 +19,7 @@ node marketing/src/build.mjs
 node marketing/src/cards.mjs
 ```
 
-The second one also renews the README banner and the social preview, and needs macOS with Google Chrome.
+The second one needs macOS with Google Chrome.
 
 ## Before launch
 

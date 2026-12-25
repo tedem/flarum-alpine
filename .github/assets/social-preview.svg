@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#4338ca"/></linearGradient>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#312e81"/><stop offset="1" stop-color="#4f46e5"/></linearGradient>
+    <linearGradient id="rim" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity=".14"/></linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <clipPath id="disc"><circle cx="948" cy="320" r="236"/></clipPath>
+    <clipPath id="talk"><rect x="809" y="201" width="256" height="164" rx="36"/></clipPath>
+    <clipPath id="under"><rect x="823.0" y="436" width="250" height="76" rx="38.0"/></clipPath>
+  </defs>
+  <rect width="1280" height="640" fill="#000"/>
+  <g id="view" clip-path="url(#disc)">
+    <rect x="712" y="84" width="472" height="472" fill="url(#sky)"/>
+    <rect x="878" y="156" width="236" height="160" rx="40" fill="#fff" fill-opacity=".34"/>
+    <path d="M844 360V404a7 7 0 0 0 12 5L898 370Z" fill="#fff"/>
+    <rect x="796" y="188" width="282" height="190" rx="48" fill="#fff"/>
+    <g clip-path="url(#talk)"><rect x="809" y="201" width="256" height="164" fill="url(#dusk)"/><g transform="translate(813.0 181.0) scale(4.0)"><path d="M30.5 27.5 39 16.5a1.6 1.6 0 0 1 2.6.1L62 60.5h-32Z" fill="#a5b4fc" fill-opacity=".7"/><path d="M2.2 60.4 23.6 18.3a1.6 1.6 0 0 1 2.8 0L47.6 60.4Z" fill="#fff"/><path d="M19.2 27 23.6 18.3a1.6 1.6 0 0 1 2.8 0l4.4 8.7-3.3 2.4L25 26.8l-2.6 2.6Z" fill="#a5b4fc"/></g></g>
+  </g>
+  <circle cx="948" cy="320" r="234.5" fill="none" stroke="url(#rim)" stroke-width="3"/>
+  <rect x="823.0" y="448" width="250" height="76" rx="38.0" fill="#000" opacity=".45" filter="url(#soft)"/>
+  <g clip-path="url(#under)"><use href="#view" filter="url(#soft)"/><rect x="823.0" y="436" width="250" height="76" fill="#0f0d2e" opacity=".66"/></g>
+  <rect x="824.0" y="437" width="248" height="74" rx="37.0" fill="url(#chip)" stroke="url(#rim)" stroke-width="2"/>
+  <text x="948" y="486.0" font-size="34" font-weight="600" text-anchor="middle" fill="#fff" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">For Flarum 2</text>
+  <text x="90" y="304" font-size="156" font-weight="600" letter-spacing="-5" fill="#fff" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Alpine</text>
+  <text x="96" y="396" font-size="36" font-weight="500" letter-spacing="-.6" fill="#a1a1a6" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">The same Flarum. A forum</text>
+  <text x="96" y="444" font-size="36" font-weight="500" letter-spacing="-.6" fill="#a1a1a6" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">people want to stay in.</text>
+</svg>

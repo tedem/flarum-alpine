@@ -1,6 +1,6 @@
 # Alpine for Flarum
 
-![Alpine for Flarum: the same Flarum, a forum people want to stay in, shown on desktop and phone](.github/assets/banner.jpg)
+![Alpine, a modern, all-in-one theme for Flarum 2: two mountains in a white speech bubble on an indigo disc, with a reply behind it and the label "For Flarum 2"](.github/assets/social-preview.png)
 
 A modern, all-in-one theme for Flarum 2: every page redesigned, light and dark mode, a phone-friendly layout and built-in community features. It is the sibling of [Alpine for MyBB](https://tedem.dev).
 

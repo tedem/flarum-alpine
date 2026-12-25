@@ -145,6 +145,3 @@ for (const c of Object.values(t)) {
   writeFileSync(`${root}landing/${c.file}`, page(c));
   Object.entries(cards).forEach(([k, f], i) => writeFileSync(`${root}build/${c.lang}-${String(i + 1).padStart(2, '0')}-${k}.html`, `<!DOCTYPE html><html lang="${c.lang}"><meta charset="utf-8"><style>${cardCss}</style>${ridge()}${f(c, c.cards[k])}${['home', 'thread'].includes(k) ? '' : `<div class="brand"><img src="../landing/assets/logo.svg">${c.title}</div>`}</html>`));
 }
-
-// The README banner and the repository's social preview: 1280 x 640, English.
-writeFileSync(`${root}build/banner.html`, `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><style>${cardCss}body{width:1280px;height:640px}h1{font-size:74px}</style>${ridge()}${shot('home-pro', 640, 90, 800, 500)}${shot('phone-dark', 990, 198, 212, 448, 'border:5px solid #17171f;border-radius:26px')}<div class="in" style="width:620px;padding-top:150px"><img src="../landing/assets/logo.svg" style="width:72px;border-radius:17px;box-shadow:0 0 0 2px #fff5"><h1 style="margin-top:22px">${t.en.title}</h1><p style="font-size:29px">${t.en.h1.replace('. ', '.<br>')}</p></div></html>`);

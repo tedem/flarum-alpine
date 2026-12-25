@@ -12,8 +12,8 @@
 declare(strict_types=1);
 
 /*
- * Makes Alpine for Flarum license keys. Run it on your own computer only: the
- * secret key must never be committed, uploaded or shared.
+ * Makes Alpine for Flarum license keys. Run it on your own computer only: The
+ * secret key must never be committed, uploaded, or shared.
  *
  *   php bin/alpine-license.php keypair [--secret=PATH]
  *       Makes the signing key pair once: saves the secret key (default
@@ -29,7 +29,7 @@ declare(strict_types=1);
  *       Prints what a key contains, if its signature is valid.
  *
  *   php bin/alpine-license.php revoke ID|KEY
- *       Adds a key to src/License/revoked.php: from the next release on, it
+ *       Adds a key to src/License/revoked.php: From the next release on, it
  *       unlocks nothing.
  */
 
@@ -99,7 +99,7 @@ switch ($command) {
         $public = base64_encode(sodium_crypto_sign_publickey($pair));
 
         if (! is_dir(dirname($secretPath)) && ! mkdir(dirname($secretPath), 0o700, true)) {
-            fail('Cannot create '.dirname($secretPath));
+            fail("Can't create ".dirname($secretPath));
         }
 
         file_put_contents($secretPath, base64_encode(sodium_crypto_sign_secretkey($pair))."\n");
@@ -109,7 +109,7 @@ switch ($command) {
         $source = preg_replace("~(public const string PUBLIC_KEY = ')[^']*(';)~", '${1}'.$public.'${2}', $source, 1, $count);
 
         if ($count !== 1) {
-            fail("Secret key saved to {$secretPath}, but PUBLIC_KEY was not found in License.php. Set it by hand to: {$public}");
+            fail("Secret key saved to {$secretPath}, but PUBLIC_KEY wasn't found in License.php. Set it by hand to: {$public}");
         }
 
         file_put_contents($licenseFile, $source);
@@ -128,7 +128,7 @@ switch ($command) {
         }
 
         if ($days < 1) {
-            fail('--updates must be at least 1 day.');
+            fail('--updates must be at least one day.');
         }
 
         $secret = is_file($secretPath) ? base64_decode(trim((string) file_get_contents($secretPath)), true) : false;
@@ -149,7 +149,7 @@ switch ($command) {
 
         // The key must open with the public key the extension ships.
         if (License::decode($key) === null) {
-            fail('The key does not match the public key in License.php. Was it made with another key pair?');
+            fail("The key doesn't match the public key in License.php. Was it made with another key pair?");
         }
 
         echo $key."\n";
@@ -160,7 +160,7 @@ switch ($command) {
         $payload = License::decode($argv[2] ?? '');
 
         if ($payload === null) {
-            fail('Invalid key: wrong signature, format or product.');
+            fail('Invalid key: wrong signature, format, or product.');
         }
 
         foreach ($payload as $field => $value) {
@@ -206,7 +206,7 @@ switch ($command) {
         $source = preg_replace('~return \[.*\];~s', "return [\n".$entries.'];', $source, 1, $count);
 
         if ($count !== 1) {
-            fail("Cannot find the list in {$revokedFile}.");
+            fail("Can't find the list in {$revokedFile}.");
         }
 
         file_put_contents($revokedFile, $source);

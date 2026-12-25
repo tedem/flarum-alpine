@@ -46,7 +46,7 @@ export default function hoverCards() {
     const anchor = (event.target as HTMLElement).closest?.('a[href*="/u/"]') as HTMLAnchorElement | null;
     if (!anchor || anchor.closest('.AlpineHoverCard, .UserCard, .AlpineNav, .AlpineFooter')) return;
 
-    // Only this forum's own profile links (not reddit.com/u/…).
+    // Only this forum's own profile links (not reddit.com/u/...).
     const target = new URL(anchor.href, location.href);
     const base = app.forum.attribute<string>('basePath') || '';
     if (target.origin !== location.origin || !target.pathname.startsWith(base + '/u/')) return;
@@ -70,7 +70,7 @@ export default function hoverCards() {
     anchor.addEventListener('mouseleave', hide, { once: true });
   });
 
-  // Close on navigation and clicks: a clicked link is removed with the old
+  // Close on navigation and clicks: A clicked link is removed with the old
   // page, so its mouseleave never comes.
   window.addEventListener('popstate', hide);
   document.addEventListener('mousedown', (event) => {

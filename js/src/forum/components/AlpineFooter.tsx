@@ -28,7 +28,7 @@ function FooterLink(label: string, url: string) {
 }
 
 /**
- * The site footer: about text, statistics, social links and link columns,
+ * The site footer: about text, statistics, social links, and link columns,
  * ported from the MyBB theme's footer.
  */
 export default class AlpineFooter extends Component {

@@ -160,7 +160,7 @@ export default function discussion() {
     );
   });
 
-  // --- Discussion header: tag color, pattern, author and statistics. ------
+  // --- Discussion header: tag color, pattern, author, and statistics. ------
   override(DiscussionHero.prototype, 'className', function (original: () => string) {
     return original() + ' AlpineDiscussionHero';
   });
@@ -224,12 +224,12 @@ export default function discussion() {
     items.add('alpinePostbit', authorCard(user, !!(d && d.user() === user && post.number() > 1)), 50);
   });
 
-  // Editing a post: mark the live preview as one.
+  // Editing a post: Mark the live preview as one.
   extend(CommentPost.prototype, 'headerItems', function (this: any, items: any) {
     if (this.isEditing?.()) items.add('alpinePreview', previewTag(), 200);
   });
 
-  // Writing a reply: the preview at the end of the discussion gets the same
+  // Writing a reply: The preview at the end of the discussion gets the same
   // author column and a "Preview" tag, so it reads as the post it will be.
   extend('flarum/forum/components/ReplyPlaceholder', 'view', function (this: any, vnode: any) {
     if (!vnode || !String(vnode.attrs?.className || '').includes('editing')) return;
@@ -244,7 +244,7 @@ export default function discussion() {
     if (header) header.children.push(previewTag());
   });
 
-  // --- Posts: author details, original poster badge and post number. -----
+  // --- Posts: author details, original poster badge, and post number. -----
   extend(CommentPost.prototype, 'headerItems', function (this: any, items: any) {
     if (!alpine()?.postDetails) return;
 

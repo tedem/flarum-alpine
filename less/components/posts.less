@@ -54,11 +54,11 @@
 }
 
 // --- One layout for the whole discussion page. ------------------------------
-// The header, the posts, related discussions and the reply box all start at
+// The header, the posts, related discussions, and the reply box all start at
 // the same left edge as the header title; the sidebar is a single card that
 // starts level with the first post.
 
-// Core draws a hairline between posts: the cards already separate them.
+// Core draws a hairline between posts: The cards already separate them.
 .PostStream-item:has(+ .PostStream-item)::after {
   display: none;
 }
@@ -131,7 +131,7 @@
 
 // --- Vertical post bit. -------------------------------------------------------
 // The author's card in a tinted column beside the post (tablet and up). The
-// header keeps only the time, edit marker and post number.
+// header keeps only the time, edit marker, and post number.
 .AlpinePostbit {
   display: none;
 }
@@ -190,7 +190,7 @@
       width: 100%;
     }
 
-    // The details now live in the column: the header keeps the rest.
+    // The details now live in the column: The header keeps the rest.
     .CommentPost .Post-header {
       > .PostUser,
       .item-user,
@@ -203,7 +203,7 @@
       }
     }
 
-    // Core floats the badges over the avatar column: they are in the card.
+    // Core floats the badges over the avatar column: They are in the card.
     .CommentPost .PostUser-badges {
       display: none;
     }

@@ -44,7 +44,7 @@ final class Edition
     }
 
     /**
-     * For the admin panel: status is none | invalid | revoked | domain | expired | valid.
+     * For the admin panel: Status is none | invalid | revoked | domain | expired | valid.
      *
      * @return array{status: string, domain?: string, name?: string, updates?: int, id?: string}
      */

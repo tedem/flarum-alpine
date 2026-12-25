@@ -36,7 +36,7 @@ final readonly class ListMembers implements RequestHandlerInterface
 {
     private const int PER_PAGE = 24;
 
-    // No "last seen" sort: it would reveal when members who hide their
+    // No "last seen" sort: It would reveal when members who hide their
     // online status were last around.
     private const array SORTS = ['posts', 'newest', 'oldest', 'discussions', 'name'];
 
@@ -58,7 +58,7 @@ final readonly class ListMembers implements RequestHandlerInterface
         $group = (int) Arr::get($params, 'group', 0);
         $page = max(1, (int) Arr::get($params, 'page', 1));
 
-        // Only groups the member may see: a hidden group's members stay hidden.
+        // Only groups the member may see: A hidden group's members stay hidden.
         $visibleGroups = Group::whereVisibleTo($actor)->where('is_hidden', false)
             ->whereNotIn('id', [Group::GUEST_ID, Group::MEMBER_ID])->get();
 

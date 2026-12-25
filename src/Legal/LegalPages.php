@@ -17,7 +17,7 @@ use Flarum\Settings\SettingsRepositoryInterface;
 use League\CommonMark\CommonMarkConverter;
 
 /**
- * Terms, privacy and cookie policy pages. The text is Markdown written in
+ * Terms, privacy, and cookie policy pages. The text is Markdown written in
  * the admin panel; raw HTML in it is escaped and unsafe links are dropped.
  */
 final readonly class LegalPages

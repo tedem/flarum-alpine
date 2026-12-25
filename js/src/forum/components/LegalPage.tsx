@@ -4,7 +4,7 @@ import LoadingIndicator from 'flarum/common/components/LoadingIndicator';
 import Link from 'flarum/common/components/Link';
 import { alpine, t, icon, ts } from '../alpine';
 
-/** /legal/:page: terms, privacy and cookie policy, written in the admin panel. */
+/** /legal/:page: terms, privacy, and cookie policy, written in the admin panel. */
 export default class LegalPage extends Page {
   html: string | null = null;
   page = '';

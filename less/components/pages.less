@@ -1,4 +1,4 @@
-// Tags page, category and discussion headers, discussion list details and
+// Tags page, category and discussion headers, discussion list details, and
 // post details.
 
 @import "patterns.generated.less";
@@ -333,7 +333,7 @@
   gap: 8px;
 }
 
-// The tags page lays the sidebar out as a row: the widgets do not fit there.
+// The tags page lays the sidebar out as a row: The widgets don't fit there.
 .Page--vertical .AlpineWidgets,
 .TagsPage .AlpineWidgets {
   display: none;
@@ -429,7 +429,7 @@
 
 // --- Discussion header. ---------------------------------------------------
 // Softer than the category header: a tinted band with the tag color in the
-// glow, the pattern and a top line.
+// glow, the pattern, and a top line.
 .Hero.AlpineDiscussionHero {
   --hero-tint: var(--hero-bg, var(--color-primary-600));
   position: relative;
@@ -664,7 +664,7 @@
   }
 }
 
-// Phones: keep the post number in the top right corner instead of letting it
+// Phones: Keep the post number in the top right corner instead of letting it
 // wrap onto a line of its own.
 @media @phone {
   .CommentPost .Post-header > ul {
@@ -836,7 +836,7 @@
   margin-top: var(--alpine-page-gap);
 }
 
-// Stacked pages (tags): the content follows the sidebar's buttons.
+// Stacked pages (tags): The content follows the sidebar's buttons.
 .Page--vertical .Page-content {
   margin-top: 24px;
 }

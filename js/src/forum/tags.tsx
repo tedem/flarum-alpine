@@ -59,10 +59,10 @@ function tagCard(tag: any) {
 }
 
 export default function tags() {
-  // The tags extension is optional: without it these modules are missing.
+  // The tags extension is optional: Without it, these modules are missing.
   if (!TagsPage || !TagHero) return;
 
-  // Tags page: a page header, category cards and a tag cloud with counts.
+  // Tags page: a page header, category cards, and a tag cloud with counts.
   override(TagsPage.prototype, 'hero', function () {
     const all = app.store.all<any>('tags');
     const categories = all.filter((tag) => tag.position() !== null && !tag.isChild()).length;
@@ -111,7 +111,7 @@ export default function tags() {
     </section>
   ));
 
-  // Category header: pattern, icon tile, breadcrumb, stats and subcategories.
+  // Category header: pattern, icon tile, breadcrumb, stats, and subcategories.
   override(TagHero.prototype, 'className', function (this: any, original: () => string) {
     return original() + ' AlpineTagHero';
   });

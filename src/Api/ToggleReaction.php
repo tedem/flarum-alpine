@@ -26,7 +26,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 use Tedem\Alpine\License\Edition;
 use Tedem\Alpine\Reactions\Reaction;
 
-/** Sets, changes or removes the actor's reaction on a post (Pro). */
+/** Sets, changes, or removes the actor's reaction on a post (Pro). */
 final readonly class ToggleReaction implements RequestHandlerInterface
 {
     public function __construct(private Edition $edition, private PostRepository $posts)
@@ -63,7 +63,7 @@ final readonly class ToggleReaction implements RequestHandlerInterface
             $mine->reaction = $type;
             $mine->save();
         } else {
-            // updateOrInsert: a double click sends two requests at once, and
+            // updateOrInsert: A double click sends two requests at once, and
             // the unique (post, user) index would reject the second insert.
             Reaction::query()->toBase()->updateOrInsert(
                 ['post_id' => $post->id, 'user_id' => $actor->id],

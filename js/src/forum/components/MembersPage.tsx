@@ -30,7 +30,7 @@ interface GroupOption {
 
 const SORTS = ['posts', 'discussions', 'newest', 'oldest', 'name'];
 
-/** Member directory (Pro): search, sort, group filter and member cards. */
+/** Member directory (Pro): search, sort, group filter, and member cards. */
 export default class MembersPage extends Page {
   members: Member[] = [];
   groups: GroupOption[] = [];
@@ -47,7 +47,7 @@ export default class MembersPage extends Page {
   oninit(vnode: any) {
     super.oninit(vnode);
 
-    // Not on this edition, or not allowed to list members: go home instead of
+    // Not on this edition, or not allowed to list members: Go home instead of
     // showing an empty directory.
     if (!has('members_page') || !app.forum.attribute('canSearchUsers')) {
       m.route.set(app.route('index'), {}, { replace: true });

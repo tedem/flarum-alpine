@@ -1,7 +1,7 @@
 /**
  * Cookie consent. The choice ("necessary" or "all") is kept in a first-party
  * cookie for 180 days. Scripts the admin adds with
- * <script type="text/plain" data-alpine-consent="all"> (e.g. analytics in
+ * <script type="text/plain" data-alpine-consent="all"> (for example, analytics in
  * Appearance → Custom Header) only run after "Accept all".
  */
 

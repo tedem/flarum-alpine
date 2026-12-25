@@ -134,7 +134,7 @@ function setupDrafts() {
               className="Button Button--link"
               onclick={() => {
                 localStorage.removeItem(key);
-                // The editor keeps its own copy of the text: empty it too.
+                // The editor keeps its own copy of the text: Empty it too.
                 const editor = composer.editor;
                 if (editor?.el) editor.insertBetween(0, editor.el.value.length, '');
                 fields.content('');
@@ -148,7 +148,7 @@ function setupDrafts() {
         },
         t('drafts.restored')
       );
-      // The alert belongs to this composer: it goes when the composer closes.
+      // The alert belongs to this composer: It goes when the composer closes.
       composer.alpineDraftAlert = alert;
     }
 
@@ -209,7 +209,7 @@ function setupBlocks() {
         accessibleToggleLabel={String(t('blocks.button'))}
         menuClassName="AlpineBlocks-menu"
         onshow={() => {
-          // The toolbar scrolls sideways and would clip the menu: pin it
+          // The toolbar scrolls sideways and would clip the menu: Pin it
           // just above the button instead.
           requestAnimationFrame(() => {
             const toggle = document.querySelector<HTMLElement>('.AlpineBlocks .Dropdown-toggle');

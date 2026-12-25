@@ -25,7 +25,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 
 /**
  * Counts a discussion view. The forum calls it once per browser session and
- * discussion, so reloads and crawlers (which do not run the script) are not
+ * discussion, so reloads and crawlers (which don't run the script) aren't
  * counted. The server also counts an IP address once an hour per
  * discussion, so a script calling the endpoint in a loop adds nothing.
  */
@@ -39,7 +39,7 @@ final readonly class RecordView implements RequestHandlerInterface
     {
         $discussion = $this->discussions->findOrFail((int) Arr::get($request->getAttribute('routeParameters'), 'id'), RequestUtil::getActor($request));
 
-        // By IP rather than session: a script can start a new session for
+        // By IP rather than session: A script can start a new session for
         // every call, but not change its address.
         $visitor = (string) ($request->getAttribute('ipAddress') ?? $request->getServerParams()['REMOTE_ADDR'] ?? '');
         $key = 'tedem-alpine.viewed.'.sha1($visitor.'|'.$discussion->id);

@@ -76,7 +76,7 @@ export function t(key: string, params?: Record<string, unknown>) {
   return app.translator.trans(`tedem-alpine.forum.${key}`, params as any);
 }
 
-/** A translation as plain text (for titles, labels and attributes). */
+/** A translation as plain text (for titles, labels, and attributes). */
 export function ts(key: string, params?: Record<string, unknown>): string {
   return extractText(t(key, params));
 }

@@ -27,7 +27,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 use Tedem\Alpine\Legal\LegalPages;
 
 /**
- * /sitemap.xml: the home page, tags and every discussion a guest can read.
+ * /sitemap.xml: the home page, tags, and every discussion a guest can read.
  * Registered only while FoF Sitemap is off. Cached for an hour.
  */
 final readonly class Sitemap implements RequestHandlerInterface

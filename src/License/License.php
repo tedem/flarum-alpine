@@ -93,7 +93,7 @@ final class License
 
     /**
      * Whether a key made for $domain may be used on $host: the domain itself,
-     * its subdomains and development hosts.
+     * its subdomains, and development hosts.
      */
     public static function domainMatches(string $domain, string $host): bool
     {

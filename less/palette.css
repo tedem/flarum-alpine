@@ -2,7 +2,7 @@
 :root {
   --color-black: #000;
   --color-white: #fff;
-  /* Neutral: text, borders, backgrounds and surfaces. (Tailwind zinc) */
+  /* Neutral: text, borders, backgrounds, and surfaces. (Tailwind zinc) */
   --color-neutral-50: oklch(98.5% 0 0);
   --color-neutral-100: oklch(96.7% 0.001 286.375);
   --color-neutral-200: oklch(92% 0.004 286.32);
@@ -14,7 +14,7 @@
   --color-neutral-800: oklch(27.4% 0.006 286.033);
   --color-neutral-900: oklch(21% 0.006 285.885);
   --color-neutral-950: oklch(14.1% 0.005 285.823);
-  /* Primary: brand color for links, buttons and focus rings. (Tailwind indigo) */
+  /* Primary: brand color for links, buttons, and focus rings. (Tailwind indigo) */
   --color-primary-50: oklch(96.2% 0.018 272.314);
   --color-primary-100: oklch(93% 0.034 272.788);
   --color-primary-200: oklch(87% 0.065 274.039);
@@ -38,7 +38,7 @@
   --color-success-800: oklch(43.2% 0.095 166.913);
   --color-success-900: oklch(37.8% 0.077 168.94);
   --color-success-950: oklch(26.2% 0.051 172.552);
-  /* Warning: warnings, closed and away states. (Tailwind orange) */
+  /* Warning: warnings, closed, and away states. (Tailwind orange) */
   --color-warning-50: oklch(98% 0.016 73.684);
   --color-warning-100: oklch(95.4% 0.038 75.164);
   --color-warning-200: oklch(90.1% 0.076 70.697);

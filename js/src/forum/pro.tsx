@@ -265,7 +265,7 @@ function recordView(discussion: any) {
     if (sessionStorage.getItem(key)) return;
     sessionStorage.setItem(key, '1');
   } catch (e) {
-    // Private mode: count anyway.
+    // Private mode: Count anyway.
   }
   app.request({ method: 'POST', url: api(`discussions/${discussion.id()}/view`), errorHandler: () => {} }).catch(() => {});
 }

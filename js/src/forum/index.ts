@@ -30,7 +30,7 @@ app.initializers.add('tedem-alpine', () => {
   pro();
   community();
 
-  // Footer: core renders nothing; Alpine fills it.
+  // Footer: Core renders nothing; Alpine fills it.
   override(Footer.prototype, 'view', () => m(AlpineFooter));
 
   // Statistics and community cards under the sidebar menu.

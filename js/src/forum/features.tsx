@@ -238,7 +238,7 @@ function readingMinutes(discussion: any): number {
 }
 
 // --- Recent replies: the latest comments across the forum, under the list.
-// Kept between page visits for a minute, so going back and forth does not
+// Kept between page visits for a minute, so going back and forth doesn't
 // refetch every time.
 let recentCache: { at: number; posts: any[] } | null = null;
 
@@ -258,7 +258,7 @@ class RecentReplies extends Component {
 
   oncreate(vnode: any) {
     super.oncreate(vnode);
-    // "Live": refresh every minute while the page is open and visible.
+    // "Live": Refresh every minute while the page is open and visible.
     this.timer = window.setInterval(() => {
       if (document.visibilityState === 'visible') this.load();
     }, 60_000);

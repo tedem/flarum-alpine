@@ -60,7 +60,7 @@ return [
 
     (new Extend\Frontend('forum'))
         ->route('/members', 'alpine.members')
-        // Open Graph, Twitter and JSON-LD tags, after the page's own content.
+        // Open Graph, Twitter, and JSON-LD tags, after the page's own content.
         ->content(Seo\SeoMeta::class, -100),
 
     // Sitemap and robots.txt, unless FoF Sitemap already provides them.
@@ -92,7 +92,7 @@ return [
 
             return $excerpt ? $endpoint->addDefaultInclude(['firstPost']) : $endpoint;
         })
-        // Posts included with a discussion carry their reactions: load them
+        // Posts included with a discussion carry their reactions: Load them
         // in one query instead of one per post.
         ->endpoint(Show::class, fn (Show $endpoint): Show => $endpoint->eagerLoadWhenIncluded([
             'firstPost' => ['firstPost.alpineReactions'],

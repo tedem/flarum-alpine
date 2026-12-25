@@ -26,7 +26,7 @@ use Tedem\Alpine\License\Edition;
 
 /**
  * Forum attributes the theme's front end reads: one "alpine" object with the
- * public settings, edition and footer statistics, and the license state for
+ * public settings, edition, and footer statistics, and the license state for
  * admins. Pro-only settings are sent only when the forum runs Pro.
  */
 final readonly class ForumFields

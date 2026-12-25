@@ -19,8 +19,8 @@ use Illuminate\Support\Str;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
 /**
- * Open Graph, Twitter card and JSON-LD tags, so shared links get a title,
- * description and image, and search engines see discussions as forum posts.
+ * Open Graph, Twitter card, and JSON-LD tags, so shared links get a title,
+ * description, and image, and search engines see discussions as forum posts.
  * Runs after the page's own content (low priority) to read its title.
  */
 final readonly class SeoMeta
